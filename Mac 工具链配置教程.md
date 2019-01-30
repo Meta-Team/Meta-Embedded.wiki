@@ -4,10 +4,18 @@
 * OpenOCD
 * 工程配置
 
-Versions
-* 2018.7.19 Initial Version. liuzikai
-* 2018.11.10 Document reframed. liuzikai
-* 2019.1.11 Small updates. liuzikai
+更新历史
+
+* 2018.07.19 初次发布。 liuzikai
+* 2018.11.10 文档结构重构。 liuzikai
+* 2019.01.11 一些小的修改。 liuzikai
+* 2019.01.30 适配新的 CMake 构建系统。 liuzikai
+    * 适用于使用新 CMakeLists.txt 和 ch.make 的工程/分支
+    * 需要关注的更改：
+        * 配置工具链部分的第二部分，CMake 配置有所修改
+        * 工程配置 - 配置 Run/Debug Configuration 有更改。由于 CLion 的工程配置存在于本地，没有被纳入版本控制，故每次克隆、复制工程都可能需要重新配置。
+        * 编译时的显示不一样了（变绿喷雾～（不是
+
 
 <br>
 
@@ -57,9 +65,11 @@ brew install openocd
 
 # 工程配置
 
+由于 CLion 的工程配置存在于本地，没有被纳入版本控制，故每次克隆、复制工程都可能需要重新配置。
+
 ## 使用 CLion 打开工程
 
-这里以 Insouled\_ChibiOS\_CPP RM_Board 分支为例。但最新工程依然适用（例如 Meta-Infantry）
+这里以 Meta-Infantry - master - 15b159600b0fb4c3d16e8980b68161d132ce13c3 为例。
 
 建议直接使用 git clone 克隆工程，因为之后需要全部使用 git 管理代码。
 
@@ -75,14 +85,13 @@ File - Setting - Build, Execute, Deployment - Toolchains
 
 File - Setting - Build, Execute, Deployment - CMake
 
-![IMAGE](resources/45A48DE4CEDEA538CBC58B9C2B955534.jpg)
-
-CMake options 中填入的内容为：
+* 添加配置 ARM-Debug，填入如下内容。CMake options 中填入的内容为：
 `-DCMAKE_EXE_LINKER_FLAGS="--specs=nosys.specs"`
+![](resources/2019-01-30-13-34-37.png)
 
 ## 确认 CMake 配置成功
 
-![IMAGE](resources/C07C13F77062270DA6DF428546368BEE.jpg)
+![](resources/2019-01-30-13-37-55.png)
 
 如果需要重新加载 CMake ，可通过 Tools - CMake - Reset Cache and Reload Project.
 
@@ -90,20 +99,22 @@ CMake options 中填入的内容为：
 
 ## 尝试编译
 
-选择 `Main | Debug` 进行编译:
-![IMAGE](resources/37666F62680083F85284107C1C17F273.jpg)
+选择一个 Target，点击左侧按钮进行编译:
+![](resources/2019-01-30-13-39-09.png)
 
 编译成功则会有类似如下结果：
-![IMAGE](resources/A51A5B472BBEF731E62B5ED93E43662D.jpg)
+![](resources/2019-01-30-13-41-32.png)
 
 ## 配置 Run/Debug Configuration
 
-在 `Main | Debug` 的下拉菜单中选择 Edit Configurations.
+为了快速烧录程序到开发板，我们将 Target 的运行命令设置为调用 OpenOCD。**对于每个 Target 都需要重复以下配置才能实现一键上传程序**
 
-将 Main 的配置更改为：
-![IMAGE](resources/E7167D930C8B68C1CC68857359E4120E.jpg)
+在下拉菜单中选择 Edit Configurations。
+![](resources/2019-01-30-13-44-26.png)
 
-Executable 为 config 目录下的 openocd_write.sh。
+将要修改的 Target 的配置更改为如下图所示。Executable 为 config 目录下的 openocd_write.sh。
+
+![](resources/2019-01-30-13-46-05.png)
 
 
 ## 尝试运行
@@ -116,5 +127,3 @@ Executable 为 config 目录下的 openocd_write.sh。
 
 如果上传成功，会有类似这样的提示：
 ![IMAGE](resources/D27266B1D09BFAD86E17B713463E4D72.jpg)
-
-另一个target——clean_make则是调用make的clean命令，清理编译产生的文件。

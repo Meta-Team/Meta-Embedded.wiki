@@ -6,10 +6,16 @@
 * Git for Windows
 * 工程配置
 
-Versions
-* 2018.11.10 Initial Version. liuzikai
-* 2018.11.20 Revise instructions of project files. liuzikai
-* 2019.1.11 Small updates. liuzikai
+更新历史
+* 2018.11.10 初次发布. liuzikai
+* 2018.11.20 修改工程配置部分. liuzikai
+* 2019.01.11 细微修改. liuzikai
+* 2019.01.30 适配新的 CMake 构建系统。 liuzikai
+    * 适用于使用新 CMakeLists.txt 和 ch.make 的工程/分支
+    * 需要关注的更改：
+        * 配置工具链部分的第二部分，CMake 配置有所修改
+        * 工程配置 - 配置 Run/Debug Configuration 有更改。由于 CLion 的工程配置存在于本地，没有被纳入版本控制，故每次克隆、复制工程都可能需要重新配置。
+        * 编译时的显示不一样了（变绿喷雾～（不是
 
 <br>
 
@@ -55,7 +61,7 @@ MinGW Installation Manager 如图：
 * mingw32-base-bin
 * mingw32-gcc-g++-bin
 * mingw32-make-bin
-* msys-base-bin
+* msys-base-bin（这个包，有可能在新的 CMake 配置下是不需要的！但我还没有尝试，如果你尝试不安装但工具链依然能正常使用，请告诉我！感谢！）
 
 （这几个包中包含了许多其他包，不需要手动取消）
 
@@ -76,7 +82,7 @@ MinGW Installation Manager 如图：
 ![IMAGE](resources/9D74EC9ACD6A28149D98DB1811CE67DF.jpg)
 
 增加：
-* `C:\MinGW\msys\1.0\bin`
+* `C:\MinGW\msys\1.0\bin`（如果没有安装 msys-base-bin 包，则不需要这个）
 * `C:\MinGW\bin`
 
 <br>
@@ -87,7 +93,11 @@ MinGW Installation Manager 如图：
 [GNU Arm Embedded Toolchain | Downloads – Arm Developer](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads)
 
 根据操作系统选择对应的版本：
+
+**注意，最新版本工具链可能不稳定！请小心！**
+
 ![IMAGE](resources/90E0D15EED45416A4D1B84CCFB597AA4.jpg)
+
 
 ## 安装
 ## 增加环境变量
@@ -124,7 +134,7 @@ OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，�
 到目前为止，环境变量应与下图类似：
 ![IMAGE](resources/75B5BDA96B60A1822792E98046B41F6B.jpg)
 
-注意环境变量的顺序可能影响编译，如果出现编译出现问题请尝试更改环境变量的顺序。
+**注意环境变量的顺序可能影响编译，如果出现编译出现问题请尝试更改环境变量的顺序。**
 
 <br>
 
@@ -137,9 +147,11 @@ OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，�
 
 # 工程配置
 
+由于 CLion 的工程配置存在于本地，没有被纳入版本控制，故每次克隆、复制工程都可能需要重新配置。
+
 ## 下载工程
 
-这里以 Insouled_ChibiOS_CPP 的 RM_Board分支为例。但也适用于最新工程（例如 Meta-Infantry）
+这里以 Meta-Infantry - master - 15b159600b0fb4c3d16e8980b68161d132ce13c3 为例。
 
 获取工程，推荐使用 git clone 的方式，之后的研发过程也必须使用 git 做版本控制。但在使用之前，需要在本地进行一些配置。在此不作赘述，请自行搜索 git 配置的相关资料。
 
@@ -151,18 +163,20 @@ OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，�
 
 File - Setting - Build, Execute, Deployment - Toolchains
 
+填入以下内容：
+
 ![IMAGE](resources/BF1F9EB06ABDD4121EA695947FBB00B4.jpg)
 
 File - Setting - Build, Execute, Deployment - CMake
 
-![IMAGE](resources/8A4140CB14049782D33EE6623562CB86.jpg)
-
-CMake Options 中填入的内容为：
+填入以下内容。CMake Options 中填入的内容为：
 `-DCMAKE_EXE_LINKER_FLAGS="--specs=nosys.specs" -DCMAKE_SYSTEM_NAME=Generic`
+
+![](resources/2019-01-30-14-03-48.png)
 
 ## 确认 CMake 配置成功
 
-![IMAGE](resources/2BC60DD60D38E88768886537E3157A8D.jpg)
+![](resources/2019-01-30-14-04-41.png)
 
 如果需要重新加载 CMake ，可通过 Tools - CMake - Reset Cache and Reload Project.
 
@@ -174,22 +188,29 @@ PS: CMake 自动配置时会调用编译器编译一个测试程序，该行为�
 
 ## 尝试编译
 
-选择 `Main | Debug` 进行编译:
-![IMAGE](resources/ABC1FC19B6E87BB86770E948C2E8E2F2.jpg)
+选择一个 Target，点击左侧按钮进行编译:
+
+![](resources/2019-01-30-14-05-48.png)
 
 编译成功则会有类似如下结果：
-![IMAGE](resources/A00FC55378CF90971869560E60A7DC67.jpg)
+
+![](resources/2019-01-30-14-06-32.png)
 
 ## 配置 Run/Debug Configuration
 
-在 `Main | Debug` 的下拉菜单中选择 Edit Configurations.
+为了快速烧录程序到开发板，我们将 Target 的运行命令设置为调用 OpenOCD。**对于每个 Target 都需要重复以下配置才能实现一键上传程序**
 
-将 Main 的配置更改为：
-![IMAGE](resources/08BEA3263FC173696E0E7966B1642F8C.jpg)
+在下拉菜单中选择 Edit Configurations。
+![](resources/2019-01-30-14-07-11.png)
 
+将 Main 的配置更改为如下图所示。
 * Executable: 手动选择 openocd.exe
 * Program arguments: `-f RM_Board_2017.cfg -c "reset_config trst_only combined" -c "program ../dev/.build/ch.elf verify reset exit"`
 * Working directory: 工程目录下的 config 文件夹的**绝对**路径
+
+![](resources/2019-01-30-14-08-56.png)
+
+
 
 
 ## 尝试运行
@@ -203,11 +224,3 @@ PS: CMake 自动配置时会调用编译器编译一个测试程序，该行为�
 ![IMAGE](resources/D27266B1D09BFAD86E17B713463E4D72.jpg)
 
 <br>
-
-# 附录：（在 Linux 子系统内）直接使用 make 而不使用 CMake 和 CLion 的方法
-
-该方案不如完整的工具链便捷，也会导致不能使用内置好的编译方案（如单元测试等）。如果选用这种方案，请在工程的 dev 目录下执行 `make UNIT_TEST=NONE`
-
-UNIT_TEST 参数是为了方便单元测试而引入的，NONE 即是编译主程序，具体内容参考 CMakeLists.txt 和 dev.mk。
-
-另一个target——clean_make则是调用make的clean命令，清理编译产生的文件。
