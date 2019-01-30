@@ -23,7 +23,7 @@ Versions
 CLion 会推荐插件，请注意，如果对这些插件不了解，请不要随意安装，尤其是第一个Vim插件
 
 安装完成后，CLion打开：
-![IMAGE](resources/00A54F02F613328EB6471FD1F6611B3F.jpg =659x417)
+![IMAGE](resources/00A54F02F613328EB6471FD1F6611B3F.jpg)
 
 <br>
 
@@ -82,19 +82,19 @@ CMake options 中填入的内容为：
 
 ## 确认 CMake 配置成功
 
-![IMAGE](resources/C07C13F77062270DA6DF428546368BEE.jpg =893x287)
+![IMAGE](resources/C07C13F77062270DA6DF428546368BEE.jpg)
 
 如果需要重新加载 CMake ，可通过 Tools - CMake - Reset Cache and Reload Project.
 
-![IMAGE](resources/C6CE0C16871FD8B2CA19F83FF39F9337.jpg =1086x816)
+![IMAGE](resources/C6CE0C16871FD8B2CA19F83FF39F9337.jpg)
 
 ## 尝试编译
 
 选择 `Main | Debug` 进行编译:
-![IMAGE](resources/37666F62680083F85284107C1C17F273.jpg =160x29)
+![IMAGE](resources/37666F62680083F85284107C1C17F273.jpg)
 
 编译成功则会有类似如下结果：
-![IMAGE](resources/A51A5B472BBEF731E62B5ED93E43662D.jpg =524x281)
+![IMAGE](resources/A51A5B472BBEF731E62B5ED93E43662D.jpg)
 
 ## 配置 Run/Debug Configuration
 

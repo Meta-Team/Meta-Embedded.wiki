@@ -20,13 +20,13 @@ Versions
 ## 安装 CLion
 ## 初次使用配置：
 首次打开，CLion会要求激活，填入使用学校邮箱注册的账号：
-![IMAGE](resources/40DFC48C1198083DBC6B2F3BC3CC80A0.jpg =874x884)
+![IMAGE](resources/40DFC48C1198083DBC6B2F3BC3CC80A0.jpg)
 
 选择安装插件，请注意，如果对这些插件不了解，请不要随意安装，尤其是第一个Vim插件：
-![IMAGE](resources/4AC5C5D8406374FDCC57293A7ECA061B.jpg =1652x1384)
+![IMAGE](resources/4AC5C5D8406374FDCC57293A7ECA061B.jpg)
 
 安装完成后，CLion打开：
-![IMAGE](resources/2070D7B3244FA530C5341943D51298E0.jpg =1316x850)
+![IMAGE](resources/2070D7B3244FA530C5341943D51298E0.jpg)
 
 <br>
 
@@ -38,17 +38,17 @@ Versions
 [Download File List - MinGW - Minimalist GNU for Windows - OSDN](https://osdn.net/projects/mingw/releases/)
 
 使用 MinGW Installation Manager (mingw-get) 版本
-![IMAGE](resources/C7A63D7EDFDA59B0ABCB56817158C98D.jpg =440x74)
+![IMAGE](resources/C7A63D7EDFDA59B0ABCB56817158C98D.jpg)
 
 使用默认选项安装。
 
 ## 使用 MinGW Installation Manager 安装必要的工具
 
 MinGW Installation Manager 如图：
-![IMAGE](resources/AC37FDF7F0B153EB6D5FCC9170B90F65.jpg =2168x1224)
+![IMAGE](resources/AC37FDF7F0B153EB6D5FCC9170B90F65.jpg)
 
 另外，也可以从开始菜单打开 MinGW Installation Manager
-![IMAGE](resources/70EFCB02354EAA1143CF8780D8FD9B81.jpg =504x78)
+![IMAGE](resources/70EFCB02354EAA1143CF8780D8FD9B81.jpg)
 
 右键选择安装以下的包：
 
@@ -59,21 +59,21 @@ MinGW Installation Manager 如图：
 
 （这几个包中包含了许多其他包，不需要手动取消）
 
-![IMAGE](resources/E927CEA2A717DA9540E6F092143AE7CD.jpg =1084x231)
+![IMAGE](resources/E927CEA2A717DA9540E6F092143AE7CD.jpg)
 
-![IMAGE](resources/BF77BA44F5377898A33262E4266F08F4.jpg =1050x492)
+![IMAGE](resources/BF77BA44F5377898A33262E4266F08F4.jpg)
 
 ## 应用更改
 
-![IMAGE](resources/11F00B124928C570FB17D1E33BB0A220.jpg =257x186)
+![IMAGE](resources/11F00B124928C570FB17D1E33BB0A220.jpg)
 
 之后  MinGW Installation Manager 会自动进行下载与安装，这一过程可能耗时较长，建议在网络条件较好的环境下进行，或使用代理。
 
-![IMAGE](resources/698D289E6575E2C7E2128E638792A97E.jpg =1282x542)
+![IMAGE](resources/698D289E6575E2C7E2128E638792A97E.jpg)
 
 ## 配置环境变量
 
-![IMAGE](resources/9D74EC9ACD6A28149D98DB1811CE67DF.jpg =2880x1800)
+![IMAGE](resources/9D74EC9ACD6A28149D98DB1811CE67DF.jpg)
 
 增加：
 * `C:\MinGW\msys\1.0\bin`
@@ -87,7 +87,7 @@ MinGW Installation Manager 如图：
 [GNU Arm Embedded Toolchain | Downloads – Arm Developer](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads)
 
 根据操作系统选择对应的版本：
-![IMAGE](resources/90E0D15EED45416A4D1B84CCFB597AA4.jpg =2654x1370)
+![IMAGE](resources/90E0D15EED45416A4D1B84CCFB597AA4.jpg)
 
 ## 安装
 ## 增加环境变量
@@ -105,7 +105,7 @@ OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，�
 ## 下载 OpenOCD for Windows
 [Download OpenOCD for Windows](http://gnutoolchains.com/arm-eabi/openocd/)
 
-![IMAGE](resources/B135975D3814546C9E8A458D9DA1912C.jpg =2314x860)
+![IMAGE](resources/B135975D3814546C9E8A458D9DA1912C.jpg)
 
 ## 解压，并将文件夹放置至系统盘某个位置
 
@@ -122,7 +122,7 @@ OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，�
 # 确认环境变量
 
 到目前为止，环境变量应与下图类似：
-![IMAGE](resources/75B5BDA96B60A1822792E98046B41F6B.jpg =1002x1086)
+![IMAGE](resources/75B5BDA96B60A1822792E98046B41F6B.jpg)
 
 注意环境变量的顺序可能影响编译，如果出现编译出现问题请尝试更改环境变量的顺序。
 
@@ -151,41 +151,41 @@ OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，�
 
 File - Setting - Build, Execute, Deployment - Toolchains
 
-![IMAGE](resources/BF1F9EB06ABDD4121EA695947FBB00B4.jpg =2412x1432)
+![IMAGE](resources/BF1F9EB06ABDD4121EA695947FBB00B4.jpg)
 
 File - Setting - Build, Execute, Deployment - CMake
 
-![IMAGE](resources/8A4140CB14049782D33EE6623562CB86.jpg =2414x1428)
+![IMAGE](resources/8A4140CB14049782D33EE6623562CB86.jpg)
 
 CMake Options 中填入的内容为：
 `-DCMAKE_EXE_LINKER_FLAGS="--specs=nosys.specs" -DCMAKE_SYSTEM_NAME=Generic`
 
 ## 确认 CMake 配置成功
 
-![IMAGE](resources/2BC60DD60D38E88768886537E3157A8D.jpg =717x274)
+![IMAGE](resources/2BC60DD60D38E88768886537E3157A8D.jpg)
 
 如果需要重新加载 CMake ，可通过 Tools - CMake - Reset Cache and Reload Project.
 
-![IMAGE](resources/3860E76344A0F2F6A783C2A216EEEDBC.jpg =407x240)
+![IMAGE](resources/3860E76344A0F2F6A783C2A216EEEDBC.jpg)
 
 PS: CMake 自动配置时会调用编译器编译一个测试程序，该行为可能被各类杀毒软件判定为危险行为，需要手动放行，如 Windows Defender ：
 
-![IMAGE](resources/BC5625E6E0959A8A789D853A89E8EB00.jpg =2880x1800)
+![IMAGE](resources/BC5625E6E0959A8A789D853A89E8EB00.jpg)
 
 ## 尝试编译
 
 选择 `Main | Debug` 进行编译:
-![IMAGE](resources/ABC1FC19B6E87BB86770E948C2E8E2F2.jpg =157x37)
+![IMAGE](resources/ABC1FC19B6E87BB86770E948C2E8E2F2.jpg)
 
 编译成功则会有类似如下结果：
-![IMAGE](resources/A00FC55378CF90971869560E60A7DC67.jpg =510x328)
+![IMAGE](resources/A00FC55378CF90971869560E60A7DC67.jpg)
 
 ## 配置 Run/Debug Configuration
 
 在 `Main | Debug` 的下拉菜单中选择 Edit Configurations.
 
 将 Main 的配置更改为：
-![IMAGE](resources/08BEA3263FC173696E0E7966B1642F8C.jpg =2174x1386)
+![IMAGE](resources/08BEA3263FC173696E0E7966B1642F8C.jpg)
 
 * Executable: 手动选择 openocd.exe
 * Program arguments: `-f RM_Board_2017.cfg -c "reset_config trst_only combined" -c "program ../dev/.build/ch.elf verify reset exit"`
@@ -195,7 +195,7 @@ PS: CMake 自动配置时会调用编译器编译一个测试程序，该行为�
 ## 尝试运行
 
 点击运行，如果此时程序没有连接开发版，会有类似这样的提示：
-![IMAGE](resources/E3D446EDFB850DA49B0325A467C9975E.jpg =1084x538)
+![IMAGE](resources/E3D446EDFB850DA49B0325A467C9975E.jpg)
 
 **但不会出现诸如找不到文件之类的错误。**
 
