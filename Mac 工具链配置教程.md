@@ -24,7 +24,8 @@
 
 其中前三项只需要在本地配置一次即可，而工程配置，由于是和工程绑定，对于每个工程都需要重新配置。
 
-开始之前，请先阅读[工具链配置简介 · Meta-Team/Meta-Infantry Wiki](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE%E9%85%8D%E7%BD%AE%E7%AE%80%E4%BB%8B)和[CMake 构建系统简介]()
+开始之前，请先阅读[工具链配置简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE%E9%85%8D%E7%BD%AE%E7%AE%80%E4%BB%8B)和 [CMake 构建系统简介](https://github.com/Meta-Team/Meta-Infantry/wiki/CMake-%E6%9E%84%E5%BB%BA%E7%B3%BB%E7%BB%9F%E7%AE%80%E4%BB%8B)
+
 
 # CLion 的安装及配置
 ## 下载CLion for Mac
@@ -80,7 +81,7 @@ brew install openocd
 
 建议直接使用 git clone 克隆工程，因为之后需要全部使用 git 管理代码。
 
-由于 CMakeLists.txt 现已支持自动配置编译器，因此即使不在 CLion Preference 中配置工具链也是可以的。但需要注意的是，**默认开发板是 RM Board 2017**，请参考 [CMake 进阶配置]() 了解如何使用 CMake Profile 选定目标开发板。
+由于 CMakeLists.txt 现已支持自动配置编译器，因此即使不在 CLion Preference 中配置工具链也是可以的。但需要注意的是，**默认开发板是 RM Board 2017**，请参考 [CMake 进阶配置](https://github.com/Meta-Team/Meta-Infantry/wiki/CMake-%E8%BF%9B%E9%98%B6%E9%85%8D%E7%BD%AE) 了解如何使用 CMake Profile 选定目标开发板。
 
 ## 确认 CMake 配置成功
 
