@@ -1,11 +1,3 @@
-本文将介绍 Windows 环境下工具链的配置，主要包含以下组建的安装及配置：
-* CLion
-* MinGW
-* GCC-ARM-NONE-EABI
-* OpenOCD
-* Git for Windows
-* 工程配置
-
 更新历史
 * 2018.11.10 初次发布. liuzikai
 * 2018.11.20 修改工程配置部分. liuzikai
@@ -16,8 +8,23 @@
         * 配置工具链部分的第二部分，CMake 配置有所修改
         * 工程配置 - 配置 Run/Debug Configuration 有更改。由于 CLion 的工程配置存在于本地，没有被纳入版本控制，故每次克隆、复制工程都可能需要重新配置。
         * 编译时的显示不一样了（变绿喷雾～（不是
+* 2019.02.13 适配完善后的的 CMake 构建系统。 liuzikai
 
 <br>
+
+# 概述
+
+本文将介绍 Windows 环境下工具链的配置，主要包含以下组建的安装及配置：
+* CLion
+* MinGW
+* ARM-NONE-EABI
+* OpenOCD
+* Git for Windows
+* 工程配置
+
+其中前5项只需要在本地配置一次即可，而工程配置，由于是和工程绑定，对于每个工程都需要重新配置。
+
+开始之前，请先阅读[工具链配置简介 · Meta-Team/Meta-Infantry Wiki](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE%E9%85%8D%E7%BD%AE%E7%AE%80%E4%BB%8B)和[CMake 构建系统简介]()
 
 # CLion 的安装及配置
 ## 下载CLion for Windows
@@ -37,7 +44,7 @@
 <br>
 
 # MinGW 的安装及配置
-[MinGW](http://www.mingw.org)，是 Minimalist GNUfor Windows 的缩写，是适用于 Windows 平台的 GNU 工具集。
+[MinGW](http://www.mingw.org)，是 Minimalist GNU for Windows 的缩写，是适用于 Windows 平台的 GNU 工具集。
 
 ## 下载并安装 MinGW
 
@@ -61,9 +68,8 @@ MinGW Installation Manager 如图：
 * mingw32-base-bin
 * mingw32-gcc-g++-bin
 * mingw32-make-bin
-* msys-base-bin（这个包，有可能在新的 CMake 配置下是不需要的！但我还没有尝试，如果你尝试不安装但工具链依然能正常使用，请告诉我！感谢！）
 
-（这几个包中包含了许多其他包，不需要手动取消）
+（这几个包中包含了许多其他包，不要手动取消）
 
 ![IMAGE](resources/E927CEA2A717DA9540E6F092143AE7CD.jpg)
 
@@ -82,7 +88,6 @@ MinGW Installation Manager 如图：
 ![IMAGE](resources/9D74EC9ACD6A28149D98DB1811CE67DF.jpg)
 
 增加：
-* `C:\MinGW\msys\1.0\bin`（如果没有安装 msys-base-bin 包，则不需要这个）
 * `C:\MinGW\bin`
 
 <br>
@@ -132,7 +137,8 @@ OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，�
 # 确认环境变量
 
 到目前为止，环境变量应与下图类似：
-![IMAGE](resources/75B5BDA96B60A1822792E98046B41F6B.jpg)
+
+![](resources/2019-02-13-13-09-51.png)
 
 **注意环境变量的顺序可能影响编译，如果出现编译出现问题请尝试更改环境变量的顺序。**
 
@@ -147,11 +153,11 @@ OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，�
 
 # 工程配置
 
-由于 CLion 的工程配置存在于本地，没有被纳入版本控制，故每次克隆、复制工程都可能需要重新配置。
+由于 CLion 的工程配置存在于本地，没有被纳入版本控制，故每次 clone、复制工程都可能需要重新配置。
+
+以下内容适用于 Meta-Infantry - master - 6deb98cd02ced7dc9fb00154c057b212b5c833f2 及之后的版本。
 
 ## 下载工程
-
-这里以 Meta-Infantry - master - 15b159600b0fb4c3d16e8980b68161d132ce13c3 为例。
 
 获取工程，推荐使用 git clone 的方式，之后的研发过程也必须使用 git 做版本控制。但在使用之前，需要在本地进行一些配置。在此不作赘述，请自行搜索 git 配置的相关资料。
 
@@ -159,20 +165,23 @@ OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，�
 
 ## 使用 CLion 打开工程
 
+由于 CMakeLists.txt 现已支持自动配置编译器，因此只需要使用默认的 MinGW 配置和默认的 CMake Profile 即可。但需要注意的是，**默认开发板是 RM Board 2017**，请参考 [CMake 进阶配置]() 了解如何使用 CMake Profile 选定目标开发板。
+
 ## 配置工具链
 
 File - Setting - Build, Execute, Deployment - Toolchains
 
-填入以下内容：
+添加一个 MinGW 配置，确认以下内容：
 
-![IMAGE](resources/BF1F9EB06ABDD4121EA695947FBB00B4.jpg)
+![](resources/2019-02-13-13-14-13.png)
+
+## 配置 CMake Profile
 
 File - Setting - Build, Execute, Deployment - CMake
 
-填入以下内容。CMake Options 中填入的内容为：
-`-DCMAKE_EXE_LINKER_FLAGS="--specs=nosys.specs" -DCMAKE_SYSTEM_NAME=Generic`
+添加一个 CMake Profile，确认有以下内容：
 
-![](resources/2019-01-30-14-03-48.png)
+![](resources/2019-02-13-13-16-45.png)
 
 ## 确认 CMake 配置成功
 
@@ -188,13 +197,13 @@ PS: CMake 自动配置时会调用编译器编译一个测试程序，该行为�
 
 ## 尝试编译
 
-选择一个 Target，点击左侧按钮进行编译:
+选择一个 Target，点击左侧按钮进行编译。初次编译，建议尝试闪灯程序 ut_blink。
 
-![](resources/2019-01-30-14-05-48.png)
+![](resources/2019-02-13-13-17-17.png)
 
 编译成功则会有类似如下结果：
 
-![](resources/2019-01-30-14-06-32.png)
+![](resources/2019-02-13-13-21-33.png)
 
 ## 配置 Run/Debug Configuration
 

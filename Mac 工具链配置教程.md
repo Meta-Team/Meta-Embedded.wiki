@@ -1,9 +1,3 @@
-本文将介绍 macOS 环境下工具链的配置，主要包含以下组建的安装及配置：
-* CLion
-* GCC-ARM-NONE-EABI
-* OpenOCD
-* 工程配置
-
 更新历史
 
 * 2018.07.19 初次发布。 liuzikai
@@ -15,9 +9,22 @@
         * 配置工具链部分的第二部分，CMake 配置有所修改
         * 工程配置 - 配置 Run/Debug Configuration 有更改。由于 CLion 的工程配置存在于本地，没有被纳入版本控制，故每次克隆、复制工程都可能需要重新配置。
         * 编译时的显示不一样了（变绿喷雾～（不是
+* 2019.02.13 适配完善后的的 CMake 构建系统。 liuzikai
 
 
 <br>
+
+# 概述
+
+本文将介绍 macOS 环境下工具链的配置，主要包含以下组件的安装及配置：
+* CLion
+* ARM-NONE-EABI
+* OpenOCD
+* 工程配置
+
+其中前三项只需要在本地配置一次即可，而工程配置，由于是和工程绑定，对于每个工程都需要重新配置。
+
+开始之前，请先阅读[工具链配置简介 · Meta-Team/Meta-Infantry Wiki](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE%E9%85%8D%E7%BD%AE%E7%AE%80%E4%BB%8B)和[CMake 构建系统简介]()
 
 # CLion 的安装及配置
 ## 下载CLion for Mac
@@ -35,11 +42,11 @@ CLion 会推荐插件，请注意，如果对这些插件不了解，请不要�
 
 <br>
 
-# GCC-ARM-NONE-EABI 的安装及配置
+# ARM-NONE-EABI 的安装及配置
 
-GCC-ARM-NONE-EABI 可在 ARM 官网下载安装。为了方便起见，这里我们使用 homebrew 安装（尽管可能不是官方最新版）。
+ARM-NONE-EABI 可在 ARM 官网下载安装。为了方便起见，这里我们使用 homebrew 安装。注意，此编译工具链并非约新越好，新版本可能会有不兼容的问题。
 
-(Homebrew安装过程省略)
+(Homebrew安装过程省略，如未安装请自行查阅)
 
 在终端中执行以下命令：
 
@@ -65,33 +72,21 @@ brew install openocd
 
 # 工程配置
 
-由于 CLion 的工程配置存在于本地，没有被纳入版本控制，故每次克隆、复制工程都可能需要重新配置。
+由于 CLion 的工程配置存在于本地，没有被纳入版本控制，故每次 clone、复制工程都可能需要重新配置。
+
+以下内容适用于 Meta-Infantry - master - 39ec5ca2e870c060b61e903629464a997e8419f0 及之后的版本。
 
 ## 使用 CLion 打开工程
 
-这里以 Meta-Infantry - master - 15b159600b0fb4c3d16e8980b68161d132ce13c3 为例。
-
 建议直接使用 git clone 克隆工程，因为之后需要全部使用 git 管理代码。
 
-## 配置工具链
-
-File - Setting - Build, Execute, Deployment - Toolchains
-
-* 添加一个 Toolchain 配置，命名为 arm-none-eabi
-* 将 C Compiler, C++ Compiler 和 Debugger 更换为 arm-none-eabi
-可执行文件一般在 `/usr/local/bin` 目录下，在文件选择窗口，可以按 Cmd+Shift+G 跳转）。
-
-![IMAGE](resources/1600F4795BDF233191F680C56B3D4373.jpg)
-
-File - Setting - Build, Execute, Deployment - CMake
-
-* 添加配置 ARM-Debug，填入如下内容。CMake options 中填入的内容为：
-`-DCMAKE_EXE_LINKER_FLAGS="--specs=nosys.specs"`
-![](resources/2019-01-30-13-34-37.png)
+由于 CMakeLists.txt 现已支持自动配置编译器，因此即使不在 CLion Preference 中配置工具链也是可以的。但需要注意的是，**默认开发板是 RM Board 2017**，请参考 [CMake 进阶配置]() 了解如何使用 CMake Profile 选定目标开发板。
 
 ## 确认 CMake 配置成功
 
-![](resources/2019-01-30-13-37-55.png)
+初次加载工程，CMake 应该会自动进行初始化配置。注意，每个 CMake Profile 都会指出当前 Profile 对应的是哪个开发板。
+
+![](resources/2019-02-13-12-37-21.png)
 
 如果需要重新加载 CMake ，可通过 Tools - CMake - Reset Cache and Reload Project.
 
@@ -99,11 +94,12 @@ File - Setting - Build, Execute, Deployment - CMake
 
 ## 尝试编译
 
-选择一个 Target，点击左侧按钮进行编译:
-![](resources/2019-01-30-13-39-09.png)
+选择一个 Target，点击左侧按钮进行编译。初次编译，建议尝试闪灯程序 ut_blink。
+
+![](resources/2019-02-13-12-40-34.png)
 
 编译成功则会有类似如下结果：
-![](resources/2019-01-30-13-41-32.png)
+![](resources/2019-02-13-12-41-41.png)
 
 ## 配置 Run/Debug Configuration
 
