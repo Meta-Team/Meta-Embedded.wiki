@@ -18,3 +18,5 @@
 
 ## 编码规范
 
+* [Meta Team C++ Style Guide](https://github.com/Meta-Team/Meta-Infantry/wiki/Meta-Team-C---Style-Guide)
+
