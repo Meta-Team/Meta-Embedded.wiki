@@ -9,6 +9,7 @@
         * 工程配置 - 配置 Run/Debug Configuration 有更改。由于 CLion 的工程配置存在于本地，没有被纳入版本控制，故每次克隆、复制工程都可能需要重新配置。
         * 编译时的显示不一样了（变绿喷雾～（不是
 * 2019.02.13 适配完善后的的 CMake 构建系统。 liuzikai
+* 2019.02.15 增加 ST-Link 驱动安装相关内容
 
 <br>
 
@@ -20,6 +21,7 @@
 * ARM-NONE-EABI
 * OpenOCD
 * Git for Windows
+* ST-Link 驱动
 * 工程配置
 
 其中前5项只需要在本地配置一次即可，而工程配置，由于是和工程绑定，对于每个工程都需要重新配置。
@@ -152,6 +154,11 @@ OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，�
 
 ## 安装
 
+# ST-Link 驱动程序安装
+
+下载 ST-Link V2 驱动程序（在 [Meta-Team/Datasheets](https://github.com/Meta-Team/Datasheets) 
+中有），根据系统（64位或32位）安装驱动。
+
 # 工程配置
 
 由于 CLion 的工程配置存在于本地，没有被纳入版本控制，故每次 clone、复制工程都可能需要重新配置。
@@ -216,7 +223,7 @@ PS: CMake 自动配置时会调用编译器编译一个测试程序，该行为�
 
 将 Main 的配置更改为如下图所示。
 * Executable: 手动选择 openocd.exe
-* Program arguments: `-f RM_Board_2017.cfg -c "reset_config trst_only combined" -c "program ../dev/.build/ch.elf verify reset exit"`
+* Program arguments: `-f RM_Board_2017.cfg -c "reset_config trst_only combined" -c "program ../build/meta.elf verify reset exit"`
 * Working directory: 工程目录下的 config 文件夹的**绝对**路径
 
 ![](resources/2019-01-30-14-08-56.png)
