@@ -20,3 +20,7 @@
 
 * [Meta Team C++ Style Guide](https://github.com/Meta-Team/Meta-Infantry/wiki/Meta-Team-C---Style-Guide)
 
+## 实用工具
+
+* [Mac 串口工具 minicom 配置](https://github.com/Meta-Team/Meta-Infantry/wiki/Mac-串口工具-minicom-配置)
+
