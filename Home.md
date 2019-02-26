@@ -23,4 +23,5 @@
 ## 实用工具
 
 * [Mac 串口工具 minicom 配置](https://github.com/Meta-Team/Meta-Infantry/wiki/Mac-串口工具-minicom-配置)
+* [Win 串口工具 PuTTY 配置](https://github.com/Meta-Team/Meta-Infantry/wiki/Win-%E4%B8%B2%E5%8F%A3%E5%B7%A5%E5%85%B7-PuTTY-%E9%85%8D%E7%BD%AE)
 
