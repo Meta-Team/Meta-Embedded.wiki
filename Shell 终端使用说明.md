@@ -81,6 +81,8 @@ HC05 蓝牙模块初次使用需要进行配置：
 
 配置蓝牙名称使用指令：`AT+NAME=liuzikai_HC05` （改为你独特的名称）
 
+**注意：更改了蓝牙模块名称后，对于 Mac 而言串口路径 `/dev/cu.*` 或 `/dev/tty.*` 可能有变，在 minicom 配置时以及 Meta-Terminal 中可能需要打开不同的串口（暂不支持手动输入，可能要改代码...）**
+
 AT 指令参考 [Datasheets/HC05指令集.pdf](https://github.com/Meta-Team/Datasheets/blob/master/HC05%20%E8%93%9D%E7%89%99%E6%A8%A1%E5%9D%97/HC05%E6%8C%87%E4%BB%A4%E9%9B%86.pdf)
 
 

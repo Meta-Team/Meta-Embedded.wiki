@@ -20,5 +20,6 @@
 
 ## Shell 终端
 
+* [Shell 终端使用说明](https://github.com/Meta-Team/Meta-Infantry/wiki/Shell-%E7%BB%88%E7%AB%AF%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
 * [Mac 串口工具 minicom 配置](https://github.com/Meta-Team/Meta-Infantry/wiki/Mac-串口工具-minicom-配置)
 * [Win 串口工具 PuTTY 配置](https://github.com/Meta-Team/Meta-Infantry/wiki/Win-%E4%B8%B2%E5%8F%A3%E5%B7%A5%E5%85%B7-PuTTY-%E9%85%8D%E7%BD%AE)
