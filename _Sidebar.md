@@ -1,6 +1,6 @@
 ## 基础教程
 * [嵌入式开发简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91%E7%AE%80%E4%BB%8B)
-
+* [常见问题 · Meta-Team/Meta-Infantry Wiki](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 
 ## 工具链
 
