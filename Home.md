@@ -1,28 +1,17 @@
-这里是 Meta Team 控制组 Wiki。
+欢迎来到 Meta Team 控制组 Wiki。请使用右侧导航跳转页面。
 
-## 基础教程
-* [嵌入式开发简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91%E7%AE%80%E4%BB%8B)
-* [常见问题](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
+GitHub Wiki 是战队知识传承的重要平台，欢迎各位共同书写与维护。
 
+## 如何编辑
 
-## 工具链
+Wiki 本身是一个 Git 仓库，使用 Markdown 语言书写。
 
-* 基础知识
-    * [工具链配置简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE%E9%85%8D%E7%BD%AE%E7%AE%80%E4%BB%8B)
-    * [CMake 构建系统简介](https://github.com/Meta-Team/Meta-Infantry/wiki/CMake-%E6%9E%84%E5%BB%BA%E7%B3%BB%E7%BB%9F%E7%AE%80%E4%BB%8B)
-* 基础配置
-    * [Mac 工具链配置教程](https://github.com/Meta-Team/Meta-Infantry/wiki/Mac-%E5%B7%A5%E5%85%B7%E9%93%BE%E9%85%8D%E7%BD%AE%E6%95%99%E7%A8%8B)
-    * [Windows 工具链配置教程](https://github.com/Meta-Team/Meta-Infantry/wiki/Windows-%E5%B7%A5%E5%85%B7%E9%93%BE%E9%85%8D%E7%BD%AE%E6%95%99%E7%A8%8B)
-* 进阶
-    * [CMake 进阶配置](https://github.com/Meta-Team/Meta-Infantry/wiki/CMake-%E8%BF%9B%E9%98%B6%E9%85%8D%E7%BD%AE)
-    * [CLion 远程调试教程](https://github.com/Meta-Team/Meta-Infantry/wiki/CLion-%E8%BF%9C%E7%A8%8B%E8%B0%83%E8%AF%95%E6%95%99%E7%A8%8B)
+* 克隆 Git 仓库：`git clone https://github.com/Meta-Team/Meta-Infantry.wiki.git`
+* 使用 Markdown 编辑。
+* Commit, Push, 修改生效。
 
-## 编码规范
+> Markdown是一种轻量级标记语言，创始人为约翰·格鲁伯（英语：John Gruber）。它允许人们“使用易读易写的纯文本格式编写文档，然后转换成有效的XHTML（或者HTML）文档”。这种语言吸收了很多在电子邮件中已有的纯文本标记的特性。(Wikipedia)
 
-* [Meta Team C++ Style Guide](https://github.com/Meta-Team/Meta-Infantry/wiki/Meta-Team-C---Style-Guide)
+Markdown 教程网上已有众多，在此不再赘述，请自行查阅学习。
 
-## Shell 终端
-
-* [Shell 终端使用说明](https://github.com/Meta-Team/Meta-Infantry/wiki/Shell-%E7%BB%88%E7%AB%AF%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
-* [Mac 串口工具 minicom 配置](https://github.com/Meta-Team/Meta-Infantry/wiki/Mac-串口工具-minicom-配置)
-* [Win 串口工具 PuTTY 配置](https://github.com/Meta-Team/Meta-Infantry/wiki/Win-%E4%B8%B2%E5%8F%A3%E5%B7%A5%E5%85%B7-PuTTY-%E9%85%8D%E7%BD%AE)
+编辑 Markdown 没有特别的要求，使用文本编辑器即可。推荐 VSCode，有许多实用的插件辅助 Markdown 编写，支持 Markdown 预览，例如 [Markdown Paste](https://marketplace.visualstudio.com/items?itemName=telesoho.vscode-markdown-paste-image) 用于快速插入图片。

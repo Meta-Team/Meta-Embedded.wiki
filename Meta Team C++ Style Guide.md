@@ -1,5 +1,6 @@
 # 更新
 * 2019.1.12 首次发布 liuzikai
+* 2019.6.28 增加单行高亮注释命名，修改常量命名、typedef 使用说明等 liuzikai
 
 
 <br>
@@ -19,13 +20,13 @@
     * 1.2 类命名
     * 1.3 类型命名
     * 1.4 变量、函数、方法命名
-    * 1.5 常量命名
-    * 1.6 枚举命名
+    * 1.5 常量、枚举命名
 * 2 注释与日志规范
     * 2.1 CLion 中的三种注释格式
         * 2.1.1 普通注释
-        * 2.1.2 多行高亮注释
-        * 2.1.3 TODO 与 FIXME 注释
+        * 2.1.2 单行高亮注释
+        * 2.1.3 多行高亮注释
+        * 2.1.4 TODO 与 FIXME 注释
     * 2.2 文件注释
     * 2.3 类、结构体、枚举注释
     * 2.4 方法/函数注释
@@ -74,7 +75,7 @@ class LED_Thread {}
 
 ## 1.3 类型命名
 
-struct、enum 应以 `小写字母 + 下划线（_）分隔 + “_t“ 结尾` 命名，可使用 `typedef` 为匿名 struct/enum 命名，例如：
+struct、enum 应以 `小写字母 + 下划线（_）分隔 + “_t“ 结尾` 命名，减少 `typedef` 的使用。例如：
 ```cpp
 enum rc_status_t {
     REMOTE_RC_S_UP = 1,
@@ -82,19 +83,19 @@ enum rc_status_t {
     REMOTE_RC_S_MIDDLE = 3
 };
 
-typedef struct {
+struct rc_t {
     float ch0; // normalized: -1.0(leftmost) - 1.0(rightmost)
     float ch1; // normalized: -1.0(downmost) - 1.0(upmost)
     float ch2; // normalized: -1.0(leftmost) - 1.0(rightmost)
     float ch3; // normalized: -1.0(downmost) - 1.0(upmost)
     rc_status_t s1;
     rc_status_t s2;
-} rc_t;
+} ;
 ```
 
 ## 1.4 变量、函数、方法命名
 
-变量、函数、方法使用 `小写字母 + 下划线（_）分隔` 或第一个单词小写，之后单词首字母大写（驼峰命名法），例如：
+变量、函数、方法使用 `小写字母 + 下划线（_）分隔` 或 `第一个单词小写，之后单词首字母大写`（驼峰命名法），例如：
 ```cpp
 int feedback_raw_angle;
 int feedbackRawAngle;
@@ -103,21 +104,25 @@ void start_receive();
 void startReceive();
 ```
 
-内部使用的变量、函数、方法，尽可能使用访问控制。对于暴露给外部的变量、函数、方法，可以使用以下划线开头的命名方法，标示内部使用，例如：
+内部使用的变量、函数、方法，尽可能使用访问控制。对于暴露给外部的变量、函数、方法，或临时变量，可以使用以下划线结尾（或开头）的命名方法，标示内部使用，例如：
 ```cpp
-int _key_code; // hold key code data, only for internal use
+int key_code_;  // hold key code data, only for internal use
+int _key_code;  // hold key code data, only for internal use
 ```
 
 模块初始化代码可写在类的构造函数中，但需要 HAL 或 ChibiOS 初始化后执行的代码则不可，一般这一部分代码会放置在命名为 `start` 或 `begin` 的函数/方法中。
 
-## 1.5 常量命名
+## 1.5 常量、枚举命名
 
-常量尽可能限制在对应的 Scope 中，命名方法与变量一致，亦可使用以 `k` 开头表示常量的命名方法，例如 `kSerialSpeed`。如需暴露在较大的 Scope 中，需增加特有前缀。
+常量、枚举使用以下两种方式之一命名：
+* `全大写 + 下划线（_）分隔`
+* `k 开头的驼峰命名法`
 
-## 1.6 枚举命名
-
-枚举以 `全大写 + 下划线（_）分隔` 命名，最好带有特定前缀，且限制在相应的命名空间中，例如：
 ```cpp
+static constexpr unsigned int SKD_THREAD_INTERVAL = 1;  // PID calculation interval [ms]
+
+const unsigned kSerialSpeed = 115200;
+
 class Remote {
 public:
     enum rc_status_t {
@@ -127,6 +132,11 @@ public:
     };
 }
 ```
+
+常量、枚举显示在所需要的 Scope 中。如需暴露在较大的 Scope 中，需增加特有前缀，例如 `GIMBAL_`。
+
+尽可能使用 `true`, `false`, `nullptr` 替代 `TRUE`, `FALSE`, `NULL`。
+
 <br>
 
 # 2 注释与日志规范
@@ -146,12 +156,12 @@ public:
 
 ![IMAGE](resources/08E399B2DB3B2214041B80A71A1482C3.jpg)
 
-代码后同一行的注释，使用 `两个空格 + // + 一个空格 + 注释内容` 的格式：
+代码后同一行的注释，使用 `两个空格 + // + 一个空格 + 注释内容` 的格式，**首字母不大写**：
 ```cpp
 uint16_t last_angle_raw;  // the raw angle of the newest feedback, in [0, 8191]
 ```
 
-独立成行的注释，使用 `// + 一个空格 + 注释内容` 的格式。注释内容句首字母大写:
+独立成行的注释，使用 `// + 一个空格 + 注释内容` 的格式。注释内容句**首字母大写**:
 ```cpp
 // Fill the header
 txmsg.IDE = CAN_IDE_STD;
@@ -159,15 +169,23 @@ txmsg.SID = 0x1FF;
 txmsg.RTR = CAN_RTR_DATA;
 txmsg.DLC = 0x08;
 ```
+### 2.1.2 单行高亮注释
+
+包括：
+* 以 `/**` 开头，`*/` 结尾的注释
+* 以 `///` 开头的但行注释
+
+多用于划分区块。
+
+![](resources/2019-06-28-18-21-13.png)
 
 
-### 2.1.2 多行高亮注释
+
+### 2.1.3 多行高亮注释
 
 以 `/**` 开头，`*/` 结尾的注释在 CLion 中会以绿色高亮显示。
 
 ![IMAGE](resources/45D075D18E81895CFFD333D7CBDEB802.jpg)
-
-![IMAGE](resources/797886095A8F0AF311D3854C0A0008BE.jpg)
 
 多行高亮注释可包含以 `@` 开头的关键字，CLion 的自动补全会提供常见的关键字，并将关键字加粗加下划线。
 
@@ -180,7 +198,7 @@ txmsg.DLC = 0x08;
 * `@return`：方法/函数返回值，见 3.3 方法/函数注释。
 
 
-### 2.1.3 TODO 与 FIXME 注释
+### 2.1.4 TODO 与 FIXME 注释
 
 ![IMAGE](resources/A3E9680A03EBF527BC67B2EB1F0FA513.jpg)
 
@@ -294,6 +312,7 @@ GimbalInterface::send_gimbal_currents();
 
 主线程只需要控制各个模块间的数据流动、调用函数即可，如果需要更改控制逻辑，也只需要修改主线程的代码。
 
+以上是模块化的基本思路，具体实现可能随着程序架构的发展而改变。
 
 ## 4.2 封装
 
@@ -313,10 +332,10 @@ A：（严肃脸）不，你还是会被打
 class MotorController {
 public:
 
-    typedef enum {
+    enum motor_id_t {
         YAW_ID,
         PITCH_ID
-    } motor_id_t;
+    };
     
     motor_id_t id;
 };
@@ -325,10 +344,10 @@ public:
 错误：
 
 ```cpp
-typedef enum {
+enum motor_id_t {
     YAW_ID,
     PITCH_ID
-} motor_id_t;
+};
 
 class MotorController {
 public:
