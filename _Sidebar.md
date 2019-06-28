@@ -1,3 +1,6 @@
+[Home](https://github.com/Meta-Team/Meta-Infantry/wiki)
+
+
 ## 基础教程
 * [嵌入式开发简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91%E7%AE%80%E4%BB%8B)
 
