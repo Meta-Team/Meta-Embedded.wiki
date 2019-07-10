@@ -17,6 +17,9 @@
     * [CLion 远程调试教程](https://github.com/Meta-Team/Meta-Infantry/wiki/CLion-%E8%BF%9C%E7%A8%8B%E8%B0%83%E8%AF%95%E6%95%99%E7%A8%8B)
     * [CLion 实用手册](https://github.com/Meta-Team/Meta-Infantry/wiki/CLion-%E5%AE%9E%E7%94%A8%E6%89%8B%E5%86%8C)
 
+* Jetson
+    * [Jetson Nano 配置](https://github.com/Meta-Team/Meta-Infantry/wiki/Jetson-Nano-%E9%85%8D%E7%BD%AE)
+
 
 ## 代码相关
 
