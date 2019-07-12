@@ -25,6 +25,8 @@
 
 * [Meta Team C++ Style Guide](https://github.com/Meta-Team/Meta-Infantry/wiki/Meta-Team-C---Style-Guide)
 * [程序架构演进史](https://github.com/Meta-Team/Meta-Infantry/wiki/%E7%A8%8B%E5%BA%8F%E6%9E%B6%E6%9E%84%E6%BC%94%E8%BF%9B%E5%8F%B2)
+* [Meta Terminal 开发参考](https://github.com/Meta-Team/Meta-Infantry/wiki/Meta-Terminal-%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83)
+
 
 
 ## Shell 终端
