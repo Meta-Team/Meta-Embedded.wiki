@@ -15,10 +15,8 @@
 <br>
 
 ### 前置阅读资料
-
-* [工具链简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE%E9%85%8D%E7%BD%AE%E7%AE%80%E4%BB%8B)
-
-* [CMake 构建系统简介](https://github.com/Meta-Team/Meta-Infantry/wiki/CMake-%E6%9E%84%E5%BB%BA%E7%B3%BB%E7%BB%9F%E7%AE%80%E4%BB%8B)
+1. [工具链 - 简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E7%AE%80%E4%BB%8B) 
+2. [工具链 - CMake 构建系统简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---CMake-%E6%9E%84%E5%BB%BA%E7%B3%BB%E7%BB%9F%E7%AE%80%E4%BB%8B)
 
 # 概述
 
@@ -163,4 +161,4 @@ OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，�
 
 ### 下一步
 
-*
+* [工具链 - 工程配置](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E5%B7%A5%E7%A8%8B%E9%85%8D%E7%BD%AE)

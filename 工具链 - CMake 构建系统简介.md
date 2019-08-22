@@ -2,7 +2,7 @@
 * 2019.02.14 初次发布。 liuzikai
 
 ### 前置阅读资料
-* [工具链配置简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE%E9%85%8D%E7%BD%AE%E7%AE%80%E4%BB%8B)。
+* [工具链 - 简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E7%AE%80%E4%BB%8B)
 
 # 概述
 本文介绍了用于本工程的 CMake 构建系统和使用方法。
@@ -93,3 +93,5 @@ add_executable(ut_blink
 如果是 .h/.hpp 文件，确保该文件被使用（include），且能够通过 Include Directories 直接找到它。
 
 ### 下一步
+
+* [工具链 - 安装 (Mac)](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E5%AE%89%E8%A3%85-(Mac)) 或 [工具链 安装 (Win)](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E5%AE%89%E8%A3%85-(Win))
