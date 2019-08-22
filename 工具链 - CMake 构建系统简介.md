@@ -1,8 +1,11 @@
-更新历史
+### 更新历史
 * 2019.02.14 初次发布。 liuzikai
 
+### 前置阅读资料
+* [工具链配置简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE%E9%85%8D%E7%BD%AE%E7%AE%80%E4%BB%8B)。
+
 # 概述
-本文介绍了用于本工程的 CMake 构建系统和使用方法。请先阅读[工具链配置简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE%E9%85%8D%E7%BD%AE%E7%AE%80%E4%BB%8B)。
+本文介绍了用于本工程的 CMake 构建系统和使用方法。
 
 # CMake 配置结构
 
@@ -17,7 +20,7 @@ CMakeLists.txt 由命令组成，基本格式为：`command(...)`，括号内可
 * **Files and Targets Configurations**。各 Targets 配置。
 * Post Configurations for all targets。应用于各个 Targets 的自动化脚本。
 
-实际应用中，非加粗的三个部分一般不需要修改，在此也不做介绍，参考文件注释。
+实际应用中，非加粗的三个部分一般不需要修改，在此也不做介绍，请参考文件注释。
 
 ## 关于 Target
 一个工程文件可以有多个 Target。工程包含了所有 Targets 所需的源代码，而单个 Target 可能只用到了部分的源码，并且每个 Target 可以有自己独特的编译选项。
@@ -88,3 +91,5 @@ add_executable(ut_blink
 如果是 .c/.cpp 文件，确保至少有一个 Target 包含了这个文件，或者其在 Common 文件中。
 
 如果是 .h/.hpp 文件，确保该文件被使用（include），且能够通过 Include Directories 直接找到它。
+
+### 下一步

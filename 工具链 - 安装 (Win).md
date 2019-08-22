@@ -1,4 +1,4 @@
-更新历史
+### 更新历史
 * 2018.11.10 初次发布. liuzikai
 * 2018.11.20 修改工程配置部分. liuzikai
 * 2019.01.11 细微修改. liuzikai
@@ -10,8 +10,15 @@
         * 编译时的显示不一样了（变绿喷雾～（不是
 * 2019.02.13 适配完善后的的 CMake 构建系统。 liuzikai
 * 2019.02.15 增加 ST-Link 驱动安装相关内容
+* 2019.08.21 分离工程配置。 liuzikai
 
 <br>
+
+### 前置阅读资料
+
+* [工具链简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE%E9%85%8D%E7%BD%AE%E7%AE%80%E4%BB%8B)
+
+* [CMake 构建系统简介](https://github.com/Meta-Team/Meta-Infantry/wiki/CMake-%E6%9E%84%E5%BB%BA%E7%B3%BB%E7%BB%9F%E7%AE%80%E4%BB%8B)
 
 # 概述
 
@@ -22,12 +29,6 @@
 * OpenOCD
 * Git for Windows
 * ST-Link 驱动
-* 工程配置
-
-其中前5项只需要在本地配置一次即可，而工程配置，由于是和工程绑定，对于每个工程都需要重新配置。
-
-开始之前，请先阅读[工具链配置简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE%E9%85%8D%E7%BD%AE%E7%AE%80%E4%BB%8B)和 [CMake 构建系统简介](https://github.com/Meta-Team/Meta-Infantry/wiki/CMake-%E6%9E%84%E5%BB%BA%E7%B3%BB%E7%BB%9F%E7%AE%80%E4%BB%8B)
-
 
 # CLion 的安装及配置
 ## 下载CLion for Windows
@@ -41,8 +42,9 @@
 选择安装插件，请注意，如果对这些插件不了解，请不要随意安装，尤其是第一个Vim插件：
 ![IMAGE](resources/4AC5C5D8406374FDCC57293A7ECA061B.jpg)
 
-安装完成后，CLion打开：
-![IMAGE](resources/2070D7B3244FA530C5341943D51298E0.jpg)
+安装完成后，CLion打开，请确保使用 2019.1 或以后的版本：
+
+![](resources/2019-08-21-22-57-39.png)
 
 <br>
 
@@ -159,86 +161,6 @@ OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，�
 下载 ST-Link V2 驱动程序（在 [Meta-Team/Datasheets](https://github.com/Meta-Team/Datasheets) 
 中有），根据系统（64位或32位）安装驱动。
 
-# 工程配置
+### 下一步
 
-由于 CLion 的工程配置存在于本地，没有被纳入版本控制，故每次 clone、复制工程都可能需要重新配置。
-
-以下内容适用于 Meta-Infantry - master - 6deb98cd02ced7dc9fb00154c057b212b5c833f2 及之后的版本。
-
-## 下载工程
-
-获取工程，推荐使用 git clone 的方式，之后的研发过程也必须使用 git 做版本控制。但在使用之前，需要在本地进行一些配置。在此不作赘述，请自行搜索 git 配置的相关资料。
-
-另外，请将工程目录放置在**没有中文字符、空格**的路径下。
-
-## 使用 CLion 打开工程
-
-由于 CMakeLists.txt 现已支持自动配置编译器，因此只需要使用默认的 MinGW 配置和默认的 CMake Profile 即可。但需要注意的是，**默认开发板是 RM Board 2017**，请参考 [CMake 进阶配置](https://github.com/Meta-Team/Meta-Infantry/wiki/CMake-%E8%BF%9B%E9%98%B6%E9%85%8D%E7%BD%AE)
- 了解如何使用 CMake Profile 选定目标开发板。
-
-## 配置工具链
-
-File - Setting - Build, Execute, Deployment - Toolchains
-
-添加一个 MinGW 配置，确认以下内容：
-
-![](resources/2019-02-13-13-14-13.png)
-
-## 配置 CMake Profile
-
-File - Setting - Build, Execute, Deployment - CMake
-
-添加一个 CMake Profile，确认有以下内容：
-
-![](resources/2019-02-13-13-16-45.png)
-
-## 确认 CMake 配置成功
-
-![](resources/2019-01-30-14-04-41.png)
-
-如果需要重新加载 CMake ，可通过 Tools - CMake - Reset Cache and Reload Project.
-
-![IMAGE](resources/3860E76344A0F2F6A783C2A216EEEDBC.jpg)
-
-PS: CMake 自动配置时会调用编译器编译一个测试程序，该行为可能被各类杀毒软件判定为危险行为，需要手动放行，如 Windows Defender ：
-
-![IMAGE](resources/BC5625E6E0959A8A789D853A89E8EB00.jpg)
-
-## 尝试编译
-
-选择一个 Target，点击左侧按钮进行编译。初次编译，建议尝试闪灯程序 ut_blink。
-
-![](resources/2019-02-13-13-17-17.png)
-
-编译成功则会有类似如下结果：
-
-![](resources/2019-02-13-13-21-33.png)
-
-## 配置 Run/Debug Configuration
-
-为了快速烧录程序到开发板，我们将 Target 的运行命令设置为调用 OpenOCD。**对于每个 Target 都需要重复以下配置才能实现一键上传程序**
-
-在下拉菜单中选择 Edit Configurations。
-![](resources/2019-01-30-14-07-11.png)
-
-将 Main 的配置更改为如下图所示。
-* Executable: 手动选择 openocd.exe
-* Program arguments: `-f RM_Board_2017.cfg -c "reset_config trst_only combined" -c "program ../build/meta.elf verify reset exit"`
-* Working directory: 工程目录下的 config 文件夹的**绝对**路径
-
-![](resources/2019-01-30-14-08-56.png)
-
-
-
-
-## 尝试运行
-
-点击运行，如果此时程序没有连接开发版，会有类似这样的提示：
-![IMAGE](resources/E3D446EDFB850DA49B0325A467C9975E.jpg)
-
-**但不会出现诸如找不到文件之类的错误。**
-
-如果上传成功，会有类似这样的提示：
-![IMAGE](resources/D27266B1D09BFAD86E17B713463E4D72.jpg)
-
-<br>
+*
