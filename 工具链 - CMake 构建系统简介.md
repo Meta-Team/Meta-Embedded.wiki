@@ -94,4 +94,4 @@ add_executable(ut_blink
 
 ### 下一步
 
-* [工具链 - 安装 (Mac)](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E5%AE%89%E8%A3%85-(Mac)) 或 [工具链 安装 (Win)](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E5%AE%89%E8%A3%85-(Win))
+* [工具链 - 安装 (Mac)](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E5%AE%89%E8%A3%85-(Mac)) 或 [工具链 - 安装 (Win)](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E5%AE%89%E8%A3%85-(Win))
