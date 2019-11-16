@@ -38,7 +38,7 @@ brew install minicom
 
 再次回车返回设置页面，进入 “Save setup as.."
 
-输入配置名称保存，这里使用的是 “CP2102_115200” 。=
+输入配置名称保存，这里使用的是 “CP2102_115200” 。
 
 ![IMAGE](resources/7BDDCE99B2827E8D94676E3C57408337.jpg)
 
