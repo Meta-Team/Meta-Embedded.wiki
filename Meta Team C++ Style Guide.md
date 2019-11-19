@@ -14,6 +14,22 @@
 
 <br>
 
+# 划重点
+* 英文，尽可能使用准确、易懂的词汇，无拼音或意义不明的缩写
+* 文件名：全小写 + 下划线（_），如 `remote_interpreter.cpp`
+* 变量、方法、函数：全小写 + 下划线，如 `void start_receive(int receive_mode)`
+* 类型：全小写 + 下划线 + `_t` 结尾，如 `rc_status_t`
+* 常量、宏：全大写 + 下划线，如 `REMOTE_RC_S_UP`
+* 代码后同一行注释：`两个空格 + // + 一个空格 + 注释内容` 的格式，**首字母小写**，如 
+```cpp
+uint16_t last_angle_raw;  // the raw angle of the newest feedback, in [0, 8191]
+```
+* 独立成行注释，使用 `// + 一个空格 + 注释内容` 的格式。注释内容句**首字母大写**，如
+```cpp
+// Fill the header
+txmsg.IDE = CAN_IDE_STD;
+```
+
 # 目录
 * 1 命名规范
     * 1.1 文件命名
