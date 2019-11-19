@@ -1,6 +1,7 @@
 # 更新
-* 2019.1.12 首次发布 liuzikai
-* 2019.6.28 增加单行高亮注释命名，修改常量命名、typedef 使用说明等 liuzikai
+* 2019.1.12 首次发布  --liuzikai
+* 2019.6.28 增加单行高亮注释命名，修改常量命名、typedef 使用说明等  --liuzikai
+* 2019.11.19 增加 highlight section  --liuzikai
 
 
 <br>
@@ -15,19 +16,27 @@
 <br>
 
 # 划重点
-* 英文，尽可能使用准确、易懂的词汇，无拼音或意义不明的缩写
+* 全英文，尽可能使用准确、易懂的词汇，无拼音或意义不明的缩写
 * 文件名：全小写 + 下划线（_），如 `remote_interpreter.cpp`
 * 变量、方法、函数：全小写 + 下划线，如 `void start_receive(int receive_mode)`
-* 类型：全小写 + 下划线 + `_t` 结尾，如 `rc_status_t`
+* 类型：全小写 + 下划线 + `_t` ，如 `rc_status_t`
 * 常量、宏：全大写 + 下划线，如 `REMOTE_RC_S_UP`
-* 代码后同一行注释：`两个空格 + // + 一个空格 + 注释内容` 的格式，**首字母小写**，如 
+* 类：首字母大写的驼峰拼写法，如 `class GimbalInterface {}`
+* 代码后同一行注释：**两个**空格 + `//` + 一个空格 + 内容 ，首字母**小写**，如 
 ```cpp
 uint16_t last_angle_raw;  // the raw angle of the newest feedback, in [0, 8191]
 ```
-* 独立成行注释，使用 `// + 一个空格 + 注释内容` 的格式。注释内容句**首字母大写**，如
+* 独立成行注释：`//` + 一个空格 + 内容 的格式。首字母**大写**，如
 ```cpp
 // Fill the header
 txmsg.IDE = CAN_IDE_STD;
+```
+* 缩写单词，首字母大写则全大写，首字母小写则全小写。
+* Git commit：认真写，英文，使用**使动语态**：
+
+```
+Bad: I fix a bug in GimbalController.
+Good: Fix a bug in GimbalController that protection fails when both motors are disabled.
 ```
 
 # 目录
