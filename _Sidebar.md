@@ -17,8 +17,9 @@
     * [工具链 - CMake 进阶配置](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---CMake-%E8%BF%9B%E9%98%B6%E9%85%8D%E7%BD%AE)（可选）
     * [CLion 实用手册](https://github.com/Meta-Team/Meta-Infantry/wiki/CLion-%E5%AE%9E%E7%94%A8%E6%89%8B%E5%86%8C)
 
-* Jetson
-    * [Jetson Nano 配置](https://github.com/Meta-Team/Meta-Infantry/wiki/Jetson-Nano-%E9%85%8D%E7%BD%AE)
+* Meta-Remote
+    * [远程烧录程序](https://github.com/Meta-Team/Meta-Infantry/wiki/%E8%BF%9C%E7%A8%8B%E7%83%A7%E5%BD%95%E7%A8%8B%E5%BA%8F)
+
 
 
 ## 代码相关
