@@ -32,7 +32,7 @@
 ## 开发
 * [Meta Team C++ Style Guide](https://github.com/Meta-Team/Meta-Infantry/wiki/Meta-Team-C---Style-Guide)
 * [程序架构演进史](https://github.com/Meta-Team/Meta-Infantry/wiki/%E7%A8%8B%E5%BA%8F%E6%9E%B6%E6%9E%84%E6%BC%94%E8%BF%9B%E5%8F%B2)
-* 
+* [编写线程](https://github.com/Meta-Team/Meta-Infantry/wiki/%E7%BC%96%E5%86%99%E7%BA%BF%E7%A8%8B)
 * [Whydunit](https://github.com/Meta-Team/Meta-Infantry/wiki/Whydunit)
 
 
