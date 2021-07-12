@@ -45,3 +45,4 @@ Markdown 教程网上已有众多，例如 [Mastering Markdown · GitHub Guides]
 
 * C++ 类、继承、封装：[程序架构演进史](程序架构演进史.md)、[Meta-Infantry C++ Style Guide](Meta-Infantry%20C++%20Style%20Guide.md)
 * 线程：[ChibiOS 线程编写](ChibiOS%20线程编写.md)
+* 事件：[ChibiOS 事件系统](ChibiOS%20事件系统.md)
