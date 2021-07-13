@@ -2,13 +2,13 @@
 
 
 ## 嵌入式开发
-* [嵌入式开发简介](嵌入式开发简介.md)
+* [[嵌入式开发简介]]
 
 ## 工具链
 * 基础知识
-    * [工具链 - 概念介绍](工具链%20-%20概念介绍.md) 
+    * [[工具链 概念介绍]]
 * 基础配置
-    * [工具链 - 安装 (Mac)](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E5%AE%89%E8%A3%85-(Mac)) 或
+    * [[工具链 安装 Mac]] 或
     * [工具链 - 安装 (Win)](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E5%AE%89%E8%A3%85-(Win))
     * [工具链 - 工程配置](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E5%B7%A5%E7%A8%8B%E9%85%8D%E7%BD%AE)
 * 进阶与参考
@@ -18,9 +18,9 @@
     * [CLion 实用手册](https://github.com/Meta-Team/Meta-Infantry/wiki/CLion-%E5%AE%9E%E7%94%A8%E6%89%8B%E5%86%8C)
 
 ## Meta-Infantry Shell 终端
-* [Shell 终端使用说明](https://github.com/Meta-Team/Meta-Infantry/wiki/Shell-%E7%BB%88%E7%AB%AF%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
-* [Mac 串口工具 minicom 配置](https://github.com/Meta-Team/Meta-Infantry/wiki/Mac-串口工具-minicom-配置)
-* [Win 串口工具 PuTTY 配置](https://github.com/Meta-Team/Meta-Infantry/wiki/Win-%E4%B8%B2%E5%8F%A3%E5%B7%A5%E5%85%B7-PuTTY-%E9%85%8D%E7%BD%AE)
+* [[Shell 终端使用说明]]
+* [[Mac 串口工具 minicom 配置]]
+* [[Win 串口工具 PuTTY 配置]]
 
 ## Meta-Remote
 * [远程烧录/调试程序](https://github.com/Meta-Team/Meta-Infantry/wiki/%E8%BF%9C%E7%A8%8B%E7%83%A7%E5%BD%95%E7%A8%8B%E5%BA%8F)
@@ -33,8 +33,8 @@
 * [程序架构演进史](程序架构演进史.md)
 
 ## 开发
-* [ChibiOS 线程编写](ChibiOS%20线程编写.md)
-* [ChibiOS 事件系统](ChibiOS%20事件系统.md)
+* [[ChibiOS 线程编写]]
+* [[ChibiOS 事件系统]]
 
 ## 常见问题
 * [Q&A - 工具链 编译 调试 嵌入式](Q&A%20-%20工具链%20编译%20调试%20嵌入式.md)
