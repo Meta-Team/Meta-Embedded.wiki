@@ -1,6 +1,6 @@
 本文介绍了如何使用 CMake Profile 编译针对不同开发板的程序。
 
-前置阅读资料：[[工具链 简介]]
+前置阅读资料：[[工具链 概念介绍]]
 
 - [CMake Profile](#cmake-profile)
 - [配置 CMake Profile](#配置-cmake-profile)
