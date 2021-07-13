@@ -1,23 +1,19 @@
-工具链 - CMake 构建系统简介
-===
-
 本文介绍了用于本工程的 CMake 构建系统和使用方法。
 
-前置阅读资料：[工具链 - 简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E7%AE%80%E4%BB%8B)
+前置阅读资料：[[工具链 简介]]
 
-- [工具链 - CMake 构建系统简介](#工具链---cmake-构建系统简介)
-  - [CMake 配置结构](#cmake-配置结构)
-    - [关于 Target](#关于-target)
-    - [关于 Include Directories](#关于-include-directories)
-  - [How-To](#how-to)
-    - [添加一个 Target 或 .c/.cpp 文件](#添加一个-target-或-ccpp-文件)
-    - [添加一个 .h/.hpp 文件](#添加一个-hhpp-文件)
-    - [添加一个应用于所有 Targets 的源文件](#添加一个应用于所有-targets-的源文件)
-    - [添加一个应用于所有 Targets 的 Include Directory](#添加一个应用于所有-targets-的-include-directory)
-    - [解决 "This file does not belong to any project target" 提示](#解决-this-file-does-not-belong-to-any-project-target-提示)
-  - [更新历史](#更新历史)
+- [CMake 配置结构](#cmake-配置结构)
+  - [关于 Target](#关于-target)
+  - [关于 Include Directories](#关于-include-directories)
+- [How-To](#how-to)
+  - [添加一个 Target 或 .c/.cpp 文件](#添加一个-target-或-ccpp-文件)
+  - [添加一个 .h/.hpp 文件](#添加一个-hhpp-文件)
+  - [添加一个应用于所有 Targets 的源文件](#添加一个应用于所有-targets-的源文件)
+  - [添加一个应用于所有 Targets 的 Include Directory](#添加一个应用于所有-targets-的-include-directory)
+  - [解决 "This file does not belong to any project target" 提示](#解决-this-file-does-not-belong-to-any-project-target-提示)
+- [更新历史](#更新历史)
 
-## CMake 配置结构
+# CMake 配置结构
 
 CMake 配置主要存在于 CMakeLists.txt，以及其他被 CMakeLists.txt 引用的 CMake 文件，和由 CLion 传入的参数等。
 
@@ -32,7 +28,7 @@ CMakeLists.txt 由命令组成，基本格式为：`<command>(...)`，括号内�
 
 实际应用中，非加粗的三个部分一般不需要修改，在此也不做介绍，请参考文件注释。
 
-### 关于 Target
+## 关于 Target
 Target，编译目标，是 CMake 配置中的一个概念。一个工程文件可以有多个 Target。工程包含了所有 Targets 所需的源代码，而单个 Target 可能只用到了部分的源码，并且每个 Target 可以有自己独特的编译选项。
 
 [stackoverflow](https://stackoverflow.com/questions/5881048/what-is-the-difference-between-target-and-project) 上有一段关于两者关系的描述：
@@ -57,14 +53,14 @@ target_sources(${target} PRIVATE $<TARGET_OBJECTS:ChibiOS_OBJ> ${COMMON_CPP_SRC}
 
 因此，在 Files and Targets Configurations 部分，每个 Target 后仅需包含自己独特的源码。
 
-### 关于 Include Directories
+## 关于 Include Directories
 
 编译器会自动在 Include Directories 下搜索头文件，**但不会自动递归搜索下层在文件夹中的文件**。
 
 
-## How-To
+# How-To
 
-### 添加一个 Target 或 .c/.cpp 文件
+## 添加一个 Target 或 .c/.cpp 文件
 ```cmake
 add_executable(名称 源文件)
 ```
@@ -79,21 +75,21 @@ add_executable(ut_blink
 
 以上语句创建了一个名为 `ut_blink` 的可执行文件（elf）Target，包含 `dev/module/button_monitor.cpp`, `dev/debug/main_blink.cpp`，以及 ChibiOS 文件和 COMMON_CPP_SRC 文件（默认添加）
 
-### 添加一个 .h/.hpp 文件
+## 添加一个 .h/.hpp 文件
 
 不需要将 .h/.hpp 文件加入 Target 的源文件列表（当然加入了也没有关系），但需要确保其能够通过 Include Directories 找到。
 
-### 添加一个应用于所有 Targets 的源文件
+## 添加一个应用于所有 Targets 的源文件
 
 在 `set(COMMON_CPP_SRC ...)` 后附加应用于所有 Targets 的源文件。
 
-### 添加一个应用于所有 Targets 的 Include Directory
+## 添加一个应用于所有 Targets 的 Include Directory
 
 当一个目录被设为 Include Directory 后，该目录下的头文件可以被编译器自动找到。
 
 在 `include_directories(...)` 后附加应用于所有 Targets 的 Include Directory。
 
-### 解决 "This file does not belong to any project target" 提示
+## 解决 "This file does not belong to any project target" 提示
 
 ![](resources/2019-02-14-16-26-59.png)
 
@@ -102,6 +98,6 @@ add_executable(ut_blink
 如果是 .h/.hpp 文件，确保该文件被使用（include），且能够通过 Include Directories 直接找到它。
 
 
-## 更新历史
+# 更新历史
 * 2019.02.14 初次发布。liuzikai
 * 2021.07.07 更新工具链系列文档顺序。liuzikai

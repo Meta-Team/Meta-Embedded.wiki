@@ -13,7 +13,7 @@
 
 每个线程都是一段独立运行的代码，操作系统负责给每个线程分配 CPU 时间，一个线程运行了一段时间（或者更多情况是，运行结束主动让出 CPU ），操作系统会暂停它，并切换到另一个线程。
 
-暂停对于线程本身是无感知的（当与其他线程或中断有关联时并非如此，详见 [ChibiOS 关键区与锁](ChibiOS%20关键区与锁.md)），因此形成了多个线程同时运行的“假象”。
+暂停对于线程本身是无感知的（当与其他线程或中断有关联时并非如此，详见 [[ChibiOS 关键区与锁]]），因此形成了多个线程同时运行的“假象”。
 
 线程有优先级，当两个线程要同时运行时，高优先级的线程会优先运行，甚至中途打断低优先级的线程。
 
@@ -25,14 +25,14 @@ ChibiOS 提供了 C API 用于创建线程，在其官方教程：[ChibiOS free 
 
 本文则主要介绍如何使用 ChibiOS C++ API 创建线程，以实现更好的封装。官方教程依然推荐阅读，其中介绍了一些基础概念，以及空闲线程 idle thread、主线程 main thread 等。
 
-Meta-Infantry 大量使用 class static variables (详见[程序架构演进史](程序架构演进史.md))，本文也继续沿用这种风格，将线程定义为某个 class 中的一个 static variable。
+Meta-Infantry 大量使用 class static variables (详见[[程序架构演进史]]，本文也继续沿用这种风格，将线程定义为某个 class 中的一个 static variable。
 
 
 # 如何编写一个无限循环的的线程
 
 首先，定义一个新类，继承 chibios_rt::BaseStaticThread。BaseStaticThread 带一个模板参数，指定 Static Thread 的栈空间大小，单位为 byte
 
-在我们的工程中，栈空间一般只用于线程代码的局部变量，变量越多，则需要更大的栈空间。STM32F4 有足够大的 RAM，因此一般分配足够大的栈空间，栈空间不足可能导致 crash。线程剩余的栈空间大小可在运行时通过 Shell 终端查看，详见[性能与资源占用](性能与资源占用.md)。在这里，我们分配 512 bytes。
+在我们的工程中，栈空间一般只用于线程代码的局部变量，变量越多，则需要更大的栈空间。STM32F4 有足够大的 RAM，因此一般分配足够大的栈空间，栈空间不足可能导致 crash。线程剩余的栈空间大小可在运行时通过 Shell 终端查看，详见[[性能与资源占用]]。在这里，我们分配 512 bytes。
 
 线程 class 重载 main() 函数（final 关键字不是必须的）。
 
@@ -168,7 +168,7 @@ void GimbalLG::set_action(GimbalLG::action_t value) {
 }
 ```
 
-关于 chSysLock 和 chSysUnlock 的详细说明，参见[ChibiOS 关键区与锁](ChibiOS%20关键区与锁.md)。
+关于 chSysLock 和 chSysUnlock 的详细说明，参见[[ChibiOS 关键区与锁]]。
 
 # 更新历史
 * 2021.07.09 初始版本。liuzikai

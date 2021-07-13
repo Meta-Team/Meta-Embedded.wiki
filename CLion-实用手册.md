@@ -1,3 +1,16 @@
+# 目录
+- [目录](#目录)
+- [代码编辑类](#代码编辑类)
+  - [Refactor - Rename](#refactor---rename)
+  - [Reformat Code](#reformat-code)
+  - [Surround With...](#surround-with)
+  - [Paste from History...](#paste-from-history)
+- [定位类](#定位类)
+  - [快速跳转](#快速跳转)
+  - [Find Usage](#find-usage)
+  - [Find Everywhere](#find-everywhere)
+- [版本控制](#版本控制)
+  - [Git 命令菜单](#git-命令菜单)
 
 # 代码编辑类
 

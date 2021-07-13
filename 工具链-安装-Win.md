@@ -1,5 +1,3 @@
-工具链 - 安装（Win）
-
 本文将介绍 Windows 环境下工具链的配置，主要包含以下组建的安装及配置：
 * CLion
 * MinGW
@@ -8,9 +6,9 @@
 * Git for Windows
 * ST-Link 驱动
 
-前置阅读资料：[工具链 - 简介](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E7%AE%80%E4%BB%8B) 
+前置阅读资料：[[工具链 简介]] 
 
-请注意，工具时常更新，本文不一定及时更新。安装遇到问题时，建议仔细阅读提示，配合 Google 尝试理解问题原因，并顺便**更新本文档**（文档编辑方法参见 [Wiki Home](https://github.com/Meta-Team/Meta-Infantry/wiki)），你的贡献能为后续的人提供帮助！
+请注意，工具时常更新，本文不一定及时更新。安装遇到问题时，建议仔细阅读提示，配合 Google 尝试理解问题原因，并顺便**更新本文档**（文档编辑方法参见 [[Wiki Home|Home]]），你的贡献能为后续的人提供帮助！
 
 - [CLion 的安装及配置](#clion-的安装及配置)
 - [MinGW 的安装及配置](#mingw-的安装及配置)
@@ -31,7 +29,7 @@
 - [下一步](#下一步)
 - [更新历史](#更新历史)
 
-## CLion 的安装及配置
+# CLion 的安装及配置
 下载 CLion for Mac：[CLion: A Cross-Platform IDE for C and C++ by JetBrains](https://www.jetbrains.com/clion/)
 
 同时，在 JetBrain 官网上使用学校邮箱注册一个账号，以获得免费使用期限。建议使用 ZJU 邮箱。
@@ -46,10 +44,10 @@
 
 ![](resources/2019-08-21-22-57-39.png)
 
-## MinGW 的安装及配置
+# MinGW 的安装及配置
 [MinGW](http://www.mingw.org)，是 Minimalist GNU for Windows 的缩写，是适用于 Windows 平台的 GNU 工具集。
 
-### 下载并安装 MinGW
+## 下载并安装 MinGW
 
 [Download File List - MinGW - Minimalist GNU for Windows - OSDN](https://osdn.net/projects/mingw/releases/)
 
@@ -58,7 +56,7 @@
 
 使用默认选项安装。
 
-### 使用 MinGW Installation Manager 安装必要的工具
+## 使用 MinGW Installation Manager 安装必要的工具
 
 MinGW Installation Manager 如图：
 ![IMAGE](resources/AC37FDF7F0B153EB6D5FCC9170B90F65.jpg)
@@ -78,7 +76,7 @@ MinGW Installation Manager 如图：
 
 ![IMAGE](resources/BF77BA44F5377898A33262E4266F08F4.jpg)
 
-### 应用更改
+## 应用更改
 
 ![IMAGE](resources/11F00B124928C570FB17D1E33BB0A220.jpg)
 
@@ -86,16 +84,16 @@ MinGW Installation Manager 如图：
 
 ![IMAGE](resources/698D289E6575E2C7E2128E638792A97E.jpg)
 
-### 配置环境变量
+## 配置环境变量
 
 ![IMAGE](resources/9D74EC9ACD6A28149D98DB1811CE67DF.jpg)
 
 增加：
 * `C:\MinGW\bin`
 
-## GCC-ARM-NONE-EABI 的安装及配置
+# GCC-ARM-NONE-EABI 的安装及配置
 
-### 下载并安装 GCC-ARM-NONE-EABI
+## 下载并安装 GCC-ARM-NONE-EABI
 [GNU Arm Embedded Toolchain | Downloads – Arm Developer](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads)
 
 根据操作系统选择对应的版本：
@@ -106,32 +104,32 @@ MinGW Installation Manager 如图：
 
 下载完成后，进行安装
 
-### 增加环境变量
+## 增加环境变量
 
 找到安装目录，将 bin 文件夹增加到环境变量，我的安装目录：
 
 * `C:\Program Files (x86)\GNU Tools Arm Embedded\7 2018-q2-update\bin`
 
-## OpenOCD 的安装及配置
+# OpenOCD 的安装及配置
 
 OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，配合仿真器（adapter）使用，提供烧录程序、 reset 单片机、远程调试等功能。
 
-### 下载 OpenOCD for Windows
+## 下载 OpenOCD for Windows
 [Download OpenOCD for Windows](http://gnutoolchains.com/arm-eabi/openocd/)
 
 ![IMAGE](resources/B135975D3814546C9E8A458D9DA1912C.jpg)
 
-### 解压，并将文件夹放置至系统盘某个位置
+## 解压，并将文件夹放置至系统盘某个位置
 
 以下以 `C:\Utilities\OpenOCD-20180728` 为例。
 
-### 设置环境变量
+## 设置环境变量
 
 将 bin 文件夹增加到环境变量：
 
 * `C:\Utilities\OpenOCD-20180728\bin`
 
-## 确认环境变量
+# 确认环境变量
 
 到目前为止，环境变量应与下图类似：
 
@@ -139,21 +137,21 @@ OpenOCD 全称是 Open On-Chip Debugger，是一个开源的单片机工具，�
 
 **注意环境变量的顺序可能影响编译，如果出现编译出现问题请尝试更改环境变量的顺序。**
 
-## Git for Windows 的安装及配置
+# Git for Windows 的安装及配置
 
 下载 Git for Windows：[Git for Windows](https://gitforwindows.org/)，并安装。
 
-## ST-Link 驱动程序安装
+# ST-Link 驱动程序安装
 
 下载 ST-Link V2 驱动程序（在 [Meta-Team/Datasheets](https://github.com/Meta-Team/Datasheets) 
 中有），根据系统（64位或32位）安装驱动。
 
-## 下一步
+# 下一步
 
-* [工具链 - 工程配置](https://github.com/Meta-Team/Meta-Infantry/wiki/%E5%B7%A5%E5%85%B7%E9%93%BE---%E5%B7%A5%E7%A8%8B%E9%85%8D%E7%BD%AE)
+* [[工具链 工程配置]]
 
 
-## 更新历史
+# 更新历史
 * 2018.11.10 初次发布. liuzikai
 * 2018.11.20 修改工程配置部分. liuzikai
 * 2019.01.11 细微修改. liuzikai

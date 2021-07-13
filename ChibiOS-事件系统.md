@@ -8,7 +8,7 @@
 - [Event Flags 叠加](#event-flags-叠加)
 - [更新历史](#更新历史)
 
-前置阅读：[ChibiOS 线程编写](ChibiOS%20线程编写.md)
+前置阅读：[[ChibiOS 线程编写]]
 
 # 什么是事件 Event
 
@@ -25,7 +25,7 @@ ChibiOS 对于线程的介绍：[ChibiOS free embedded RTOS - RT Events](https:/
 
 # 定义事件源 Event Source
 
-我们也继续沿用 class static variable 的风格（详见[程序架构演进史](程序架构演进史.md)）。在头文件中声明一个 event_source_t：
+我们也继续沿用 class static variable 的风格（详见[[程序架构演进史]]）。在头文件中声明一个 event_source_t：
 
 ```cpp
 class Vision {
@@ -41,7 +41,7 @@ EVENTSOURCE_DECL(Vision::expected_shoot_time_updated_event);
 ```
 
 # 广播事件 Broadcast Event
-在需要广播事件，告知所有接受者的地方。如果需要传递 flags，使用 chEvtBroadcastFlags/chEvtBroadcastFlagsI，前者适用于无锁普通线程，后者适用于 I-Locked State（详见[ChibiOS 关键区与锁](ChibiOS%20关键区与锁.md)）。
+在需要广播事件，告知所有接受者的地方。如果需要传递 flags，使用 chEvtBroadcastFlags/chEvtBroadcastFlagsI，前者适用于无锁普通线程，后者适用于 I-Locked State（详见[[ChibiOS 关键区与锁]]）。
 
 ```cpp
 chSysLockFromISR();  /// --- ENTER I-Locked state. DO NOT use LOG, printf, non I-Class functions or return ---
@@ -58,7 +58,7 @@ chSysUnlockFromISR();  /// --- EXIT I-Locked state ---
 
 # 事件接收者 Event Listener
 
-在需要接收事件的线程中，定义一个 event_listener_t 和 eventmask_t。关于线程的编写方式，参考 [ChibiOS 线程编写](ChibiOS%20线程编写.md)。
+在需要接收事件的线程中，定义一个 event_listener_t 和 eventmask_t。关于线程的编写方式，参考 [[ChibiOS 线程编写]]。
 
 ```cpp
 class VisionShootingThread : public chibios_rt::BaseStaticThread<256> {

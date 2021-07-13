@@ -41,7 +41,7 @@ CP2102 有双排针脚，正面的一排是我们要用的，可以看到 5V、3
 
 ## Win
 
-参考 [Win 串口工具 PuTTY 配置 · Meta-Team/Meta-Infantry Wiki](https://github.com/Meta-Team/Meta-Infantry/wiki/Win-%E4%B8%B2%E5%8F%A3%E5%B7%A5%E5%85%B7-PuTTY-%E9%85%8D%E7%BD%AE)
+参考 [[Win 串口工具 PuTTY 配置]]
 
 
 ## Mac
@@ -55,8 +55,8 @@ CP2102 有双排针脚，正面的一排是我们要用的，可以看到 5V、3
 # PC 上位机程序
 
 在 PC 上可选择以下工具与串口交互：
-* PUTTY (for Win)：[Win 串口工具 PuTTY 配置 · Meta-Team/Meta-Infantry Wiki](https://github.com/Meta-Team/Meta-Infantry/wiki/Win-%E4%B8%B2%E5%8F%A3%E5%B7%A5%E5%85%B7-PuTTY-%E9%85%8D%E7%BD%AE)
-* minicom (for Mac)：[Mac 串口工具 minicom 配置 · Meta-Team/Meta-Infantry Wiki](https://github.com/Meta-Team/Meta-Infantry/wiki/Mac-%E4%B8%B2%E5%8F%A3%E5%B7%A5%E5%85%B7-minicom-%E9%85%8D%E7%BD%AE)
+* PUTTY (for Win)：[[Win 串口工具 PuTTY 配置]]
+* minicom (for Mac)：[[Mac 串口工具 minicom 配置]]
 * Meta-Terminal：[Meta-Team/Meta-Terminal: Terminal for program control using MATLAB.](https://github.com/Meta-Team/Meta-Terminal)
 
 
