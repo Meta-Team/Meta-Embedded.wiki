@@ -24,6 +24,13 @@ Markdown 教程网上已有众多，例如 [Mastering Markdown · GitHub Guides]
 
 编辑 Markdown 不需要特别的工具，文本编辑器就可编辑。也可使用 VSCode 等编辑器，有许多实用的插件辅助 Markdown 编写、预览，例如 [Markdown All in One](https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one)、[Markdown Paste](https://marketplace.visualstudio.com/items?itemName=telesoho.vscode-markdown-paste-image) 等。
 
+GitHub Wiki Markdown 的一些注意事项：
+* Wiki 页面上方自带标题，因此页面本身不需要标题
+* 引用其他页面，可使用以下三种方式（参考 [StackOverflow](https://stackoverflow.com/a/8972756/10087792)）：
+  * `[Link Text](wiki/WikiPage)`，这种方式文件的相对路径是工程 repo，加上 `wiki\` 才是 Wiki 的 repo，如果不加，则会找不到 page 而跳转到创建 page 的页面。这个方法也可以用于引用工程 repo 中的文件。
+  * `[[Link Text|WikiPage]]`。
+  * `[[My Wonderful Wiki Page]]`，该方式会自动连接到 `wiki/My-Wonderful-Wiki-Page`。
+
 # 文档概述
 
 此 Wiki 中的文档主要针对目前战队使用的工程 Meta-Infantry 而编写，但其使用范围并不局限于此，可以拓展到其他的嵌入式开发、C/C++ 程序等。
@@ -32,17 +39,17 @@ Markdown 教程网上已有众多，例如 [Mastering Markdown · GitHub Guides]
 右侧导航 =>
 
 ## 以涉及概念/工具/设备分类
-* 嵌入式、MCU、STM32、Contex-M4、开发板、仿真器：[嵌入式开发简介](嵌入式开发简介.md)
-* 编译器、交叉编译：[工具链 - 概念介绍](工具链%20-%20概念介绍.md)
-* Make：[工具链 - 概念介绍](工具链%20-%20概念介绍.md)
-* CMake：[工具链 - 概念介绍](工具链%20-%20概念介绍.md)、[工具链 - CMake 构建系统简介](工具链%20-%20CMake%20构建系统简介.md)、[工具链 - 工程配置](工具链%20-%20工程配置.md)
-* CLion：[工具链 - 概念介绍](工具链%20-%20概念介绍.md)、[工具链 - 工程配置](工具链%20-%20工程配置.md)、[CLion 实用手册](CLion%20实用手册.md)
+* 嵌入式、MCU、STM32、Contex-M4、开发板、仿真器：[[嵌入式开发简介]]
+* 编译器、交叉编译：[[工具链 概念介绍]]
+* Make：[[工具链 概念介绍]]
+* CMake：[[工具链 概念介绍]]、[[工具链 CMake 构建系统简介]]、[[工具链 工程配置]]
+* CLion：[[工具链 概念介绍]]、[[工具链 工程配置]]、[[CLion 实用手册]]
 
-* minicom：[Mac-串口工具-minicom-配置](Mac-串口工具-minicom-配置.md)
-* Putty：[Win-串口工具-PuTTY-配置](Win-串口工具-PuTTY-配置.md)
+* minicom：[[Mac 串口工具 minicom 配置]]
+* Putty：[[Win 串口工具 PuTTY 配置]]
 
-* CP2102 串口模块、HC05 蓝牙模块：[Shell 终端使用说明](Shell%20终端使用说明.md)
+* CP2102 串口模块、HC05 蓝牙模块：[[Shell 终端使用说明]]
 
-* C++ 类、继承、封装：[程序架构演进史](程序架构演进史.md)、[Meta-Infantry C++ Style Guide](Meta-Infantry%20C++%20Style%20Guide.md)
-* 线程：[ChibiOS 线程编写](ChibiOS%20线程编写.md)
-* 事件：[ChibiOS 事件系统](ChibiOS%20事件系统.md)
+* C++ 类、继承、封装：[[程序架构演进史]]、[[Meta-Infantry C++ Style Guide]]
+* 线程：[[ChibiOS 线程编写]]
+* 事件：[[ChibiOS 事件系统]]

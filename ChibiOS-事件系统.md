@@ -1,20 +1,16 @@
-ChibiOS 事件系统
-===
-
 本文介绍 ChibiOS 事件系统（Event）。
 
-- [ChibiOS 事件系统](#chibios-事件系统)
-  - [什么是事件 Event](#什么是事件-event)
-  - [定义事件源 Event Source](#定义事件源-event-source)
-  - [广播事件 Broadcast Event](#广播事件-broadcast-event)
-  - [事件接收者 Event Listener](#事件接收者-event-listener)
-  - [Listener 监听多个 Event](#listener-监听多个-event)
-  - [Event Flags 叠加](#event-flags-叠加)
-  - [更新历史](#更新历史)
+- [什么是事件 Event](#什么是事件-event)
+- [定义事件源 Event Source](#定义事件源-event-source)
+- [广播事件 Broadcast Event](#广播事件-broadcast-event)
+- [事件接收者 Event Listener](#事件接收者-event-listener)
+- [Listener 监听多个 Event](#listener-监听多个-event)
+- [Event Flags 叠加](#event-flags-叠加)
+- [更新历史](#更新历史)
 
 前置阅读：[ChibiOS 线程编写](ChibiOS%20线程编写.md)
 
-## 什么是事件 Event
+# 什么是事件 Event
 
 当一个线程需要等待某些触发条件时，一种实现方式是主动查询，如果条件没有被触发，则过一段时间后再次查询。这种模式有两个缺点：一是浪费 CPU 资源，操作系统必须周期性唤醒线程，运行线程代码；二是响应时间慢，例如，查询间隔为 10ms，则条件触发后，可能 10ms （甚至更长）之后，线程被唤醒，才开始响应。如果降低查询间隔，则更多的 CPU 资源被浪费在无效的查询上。
 
@@ -27,7 +23,7 @@ ChibiOS 对于线程的介绍：[ChibiOS free embedded RTOS - RT Events](https:/
 * Event Flags：`eventflags_t` 类型（实际 `uint32_t`），事件携带的数据，可用于传递额外信息。
 * Event Mask：`eventmask_t` 类型（实际 `uint32_t`），在 event listener 中使用。当一个 listener 注册了多个事件时，用于判断哪些事件触发，和 event source 或者其他 listener 无关。
 
-## 定义事件源 Event Source
+# 定义事件源 Event Source
 
 我们也继续沿用 class static variable 的风格（详见[程序架构演进史](程序架构演进史.md)）。在头文件中声明一个 event_source_t：
 
@@ -44,7 +40,7 @@ public:
 EVENTSOURCE_DECL(Vision::expected_shoot_time_updated_event);
 ```
 
-## 广播事件 Broadcast Event
+# 广播事件 Broadcast Event
 在需要广播事件，告知所有接受者的地方。如果需要传递 flags，使用 chEvtBroadcastFlags/chEvtBroadcastFlagsI，前者适用于无锁普通线程，后者适用于 I-Locked State（详见[ChibiOS 关键区与锁](ChibiOS%20关键区与锁.md)）。
 
 ```cpp
@@ -60,7 +56,7 @@ chSysUnlockFromISR();  /// --- EXIT I-Locked state ---
 
 如果不需要传递 flags，使用 chEvtBroadcast/chEvtBroadcastI，它们等同于 flags 为 0。
 
-## 事件接收者 Event Listener
+# 事件接收者 Event Listener
 
 在需要接收事件的线程中，定义一个 event_listener_t 和 eventmask_t。关于线程的编写方式，参考 [ChibiOS 线程编写](ChibiOS%20线程编写.md)。
 
@@ -103,7 +99,7 @@ void ShootLG::VisionShootingThread::main() {
 
 在这里，event mask 只是给当前 listener 使用的，和 event source 或者其他 listener 无关。当一个 listener 需要等待多个 event 时，mask 就能发挥作用了。
 
-## Listener 监听多个 Event
+# Listener 监听多个 Event
 
 ```cpp
 void UserI::UserActionThread::main() {
@@ -135,7 +131,7 @@ void UserI::UserActionThread::main() {
 
 类似的还有 `chEvtWaitAll`、带 timeout 的版本等。
 
-## Event Flags 叠加
+# Event Flags 叠加
 
 值得注意的是，event flags 会以 OR 的方式叠加，直到被 listener 清除（chEvtGetAndClearFlags）。
 
@@ -147,5 +143,5 @@ void UserI::UserActionThread::main() {
 
 在使用 flags 传递信息时，需要留意 OR 叠加的效果。Listener 监听多个 event 时，也需要注意不同 event 的 flags OR 叠加的效果。
 
-## 更新历史
+# 更新历史
 * 2021.07.12 初始版本。liuzikai

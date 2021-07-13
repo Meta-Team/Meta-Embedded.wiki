@@ -1,15 +1,11 @@
-ChibiOS 线程编写
-===
-
 本文介绍如何使用 ChibiOS C++ Wrapper 创建新的线程。ChibiOS C++ 接口还较新，本文基于 Meta-Infantry 目前使用的 ChibiOS 版本，更新版本的 ChibiOS 可能不同。
 
-- [ChibiOS 线程编写](#chibios-线程编写)
-  - [什么是线程](#什么是线程)
-  - [如何编写一个无限循环的的线程](#如何编写一个无限循环的的线程)
-  - [如何编写一个可暂停的线程](#如何编写一个可暂停的线程)
-  - [更新历史](#更新历史)
+- [什么是线程](#什么是线程)
+- [如何编写一个无限循环的的线程](#如何编写一个无限循环的的线程)
+- [如何编写一个可暂停的线程](#如何编写一个可暂停的线程)
+- [更新历史](#更新历史)
 
-## 什么是线程
+# 什么是线程
 
 简单来说，一个 CPU 在同一时间只能运行一条指令，而代码是顺序执行的，因此，理论上来讲，CPU 只能运行一段代码，直到结束。
 
@@ -32,7 +28,7 @@ ChibiOS 提供了 C API 用于创建线程，在其官方教程：[ChibiOS free 
 Meta-Infantry 大量使用 class static variables (详见[程序架构演进史](程序架构演进史.md))，本文也继续沿用这种风格，将线程定义为某个 class 中的一个 static variable。
 
 
-## 如何编写一个无限循环的的线程
+# 如何编写一个无限循环的的线程
 
 首先，定义一个新类，继承 chibios_rt::BaseStaticThread。BaseStaticThread 带一个模板参数，指定 Static Thread 的栈空间大小，单位为 byte
 
@@ -94,7 +90,7 @@ void GimbalSKD::start(/* others */ tprio_t thread_prio /* others */ ) {
 
 thread_prio 是线程优先级，当两个线程要同时运行时，高优先级的线程会优先运行，甚至中途打断低优先级的线程。
 
-## 如何编写一个可暂停的线程
+# 如何编写一个可暂停的线程
 
 和无限循环的线程类似，首先，定义一个新类。不同的是，在 public 域中增加一个 bool，用于记录当前线程是否启动。另外，除了线程实例以外，定义一个 chibios_rt::ThreadReference，用于记录线程状态。
 
@@ -174,6 +170,6 @@ void GimbalLG::set_action(GimbalLG::action_t value) {
 
 关于 chSysLock 和 chSysUnlock 的详细说明，参见[ChibiOS 关键区与锁](ChibiOS%20关键区与锁.md)。
 
-## 更新历史
+# 更新历史
 * 2021.07.09 初始版本。liuzikai
 * 2021.07.12 小幅更新。liuzikai
