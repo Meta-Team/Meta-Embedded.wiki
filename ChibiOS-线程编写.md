@@ -32,7 +32,7 @@ Meta-Infantry 大量使用 class static variables (详见[[程序架构演进史
 
 首先，定义一个新类，继承 chibios_rt::BaseStaticThread。BaseStaticThread 带一个模板参数，指定 Static Thread 的栈空间大小，单位为 byte
 
-在我们的工程中，栈空间一般只用于线程代码的局部变量，变量越多，则需要更大的栈空间。STM32F4 有足够大的 RAM，因此一般分配足够大的栈空间，栈空间不足可能导致 crash。线程剩余的栈空间大小可在运行时通过 Shell 终端查看，详见[[性能与资源占用]]。在这里，我们分配 512 bytes。
+在我们的工程中，栈空间一般只用于线程代码的局部变量，变量越多，则需要更大的栈空间。STM32F4 有足够大的 RAM，因此一般分配足够大的栈空间，栈空间不足可能导致 crash。线程剩余的栈空间大小可在运行时通过 Shell 终端查看，详见[[ChibiOS 性能与资源占用]]。在这里，我们分配 512 bytes。
 
 线程 class 重载 main() 函数（final 关键字不是必须的）。
 
