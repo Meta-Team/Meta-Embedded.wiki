@@ -19,7 +19,7 @@
     * [[远程烧录程序]]
 
 ## 代码架构与规范
-* [[Meta-Infantry C++ Style Guide]]
+* [[Meta-Embedded C++ Style Guide]]
 * [[程序架构演进史]]
 
 ## 开发
@@ -28,7 +28,7 @@
 * [[ChibiOS 关键区与锁]]
 * [[ChibiOS 性能与资源占用]]
 
-## Meta-Infantry Shell 终端
+## Meta-Embedded Shell 终端
 * [[Shell 终端使用说明]]
 * [[Mac 串口工具 minicom 配置]]
 * [[Win 串口工具 PuTTY 配置]]
@@ -36,6 +36,6 @@
 ## 常见问题
 * [[常见问题 工具链 编译 调试 嵌入式]]
 * [[常见问题 代码与架构]]
-* [[常见问题 Crash]]
+* [[常见问题 失去响应]]
 * [[常见问题 Shell]]
 

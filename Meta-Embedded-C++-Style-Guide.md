@@ -1,13 +1,5 @@
-# 更新
-* 2019.1.12 首次发布  --liuzikai
-* 2019.6.28 增加单行高亮注释命名，修改常量命名、typedef 使用说明等  --liuzikai
-* 2019.11.19 增加 highlight section  --liuzikai
-
-
-<br>
-
 # 概述
-本文档是 Meta 战队 C++ 代码规范，适用于 Meta 战队编写的各种代码。推行统一的代码规范的目的有：
+本文档是 Meta-Embedded 工程 C++ 代码规范，推行统一的代码规范的目的有：
 * 减少因不良代码风格而带来的错误和 Bug
 * 增加代码可读性与可维护性
 * 减少协作成本、重构成本、测试成本
@@ -32,12 +24,13 @@ uint16_t last_angle_raw;  // the raw angle of the newest feedback, in [0, 8191]
 txmsg.IDE = CAN_IDE_STD;
 ```
 * 缩写单词，首字母大写则全大写，首字母小写则全小写。
-* Git commit：认真写，英文，使用**使动语态**：
+* Git commit：认真写，英文，**使动语态**：
 
 ```
 Bad: I fix a bug in GimbalController.
 Good: Fix a bug in GimbalController that protection fails when both motors are disabled.
 ```
+* [ChibiOS 命名规范](http://www.chibios.org/dokuwiki/doku.php?id=chibios:documentation:books:rt:kernel)与我们的代码不同，其中 API 的 S、I、X 后缀有特殊意义（参见 [[ChibiOS 关键区与锁]]）
 
 # 目录
 * 1 命名规范
@@ -85,17 +78,16 @@ Good: Fix a bug in GimbalController that protection fails when both motors are d
 
 代码文件应写在 .cpp 文件中，一般而言，每个 cpp 文件应有一个同名 .h 头文件。
 
-文件名应全部小写，可以用下划线（\_）作为分隔，例如：
+文件名应全部小写，使用下划线（\_）作为分隔，例如：
 
 `remote_interpreter.cpp`
-`mcuconf.h`
+
 
 ## 1.2 类命名
 
-类名应每个单词首字母大写，可以用下划线（\_）作为分隔，缩写单词则全部大写，例如：
+每个单词首字母大写（大驼峰拼写法），缩写单词则全部大写，例如：
 ```cpp
 class GimbalInterface {}
-class LED_Thread {}
 ```
 
 ## 1.3 类型命名
@@ -120,12 +112,16 @@ struct rc_t {
 
 ## 1.4 变量、函数、方法命名
 
-变量、函数、方法使用 `小写字母 + 下划线（_）分隔` 或 `第一个单词小写，之后单词首字母大写`（驼峰命名法），例如：
+变量、函数、方法使用 `小写字母 + 下划线（_）分隔`，例如：
 ```cpp
 int feedback_raw_angle;
-int feedbackRawAngle;
-
 void start_receive();
+```
+
+ChibiOS API 使用驼峰命名法（`第一个单词小写，之后单词首字母大写`），这种命名方法也可以接受，但尽可能与现有代码保持统一。
+
+```cpp
+int feedbackRawAngle;
 void startReceive();
 ```
 
@@ -139,14 +135,10 @@ int _key_code;  // hold key code data, only for internal use
 
 ## 1.5 常量、枚举命名
 
-常量、枚举使用以下两种方式之一命名：
-* `全大写 + 下划线（_）分隔`
-* `k 开头的驼峰命名法`
+常量、枚举使用 `全大写 + 下划线（_）分隔`：
 
 ```cpp
 static constexpr unsigned int SKD_THREAD_INTERVAL = 1;  // PID calculation interval [ms]
-
-const unsigned kSerialSpeed = 115200;
 
 class Remote {
 public:
@@ -160,7 +152,7 @@ public:
 
 常量、枚举显示在所需要的 Scope 中。如需暴露在较大的 Scope 中，需增加特有前缀，例如 `GIMBAL_`。
 
-尽可能使用 `true`, `false`, `nullptr` 替代 `TRUE`, `FALSE`, `NULL`。
+使用 `true`, `false`, `nullptr`，不要使用 `TRUE`, `FALSE`, `NULL`。
 
 <br>
 
@@ -296,12 +288,12 @@ Fix a bug in GimbalController that protection fails when both motors are disable
 
 每个头文件都应有 ifdef 保护，防止一个头文件被包含多次。宏命名规则为 `工程_文件名_后缀名`，应全部大写，或使用 CLion 新建头文件时自带的 ifdef 保护。例如：
 ```cpp
-#ifndef META_INFANTRY_CAN_INTERFACE_H
-#define META_INFANTRY_CAN_INTERFACE_H
+#ifndef META_EMBEDDED_CAN_INTERFACE_H
+#define META_EMBEDDED_CAN_INTERFACE_H
 
 // Header content
 
-#endif // META_INFANTRY_CAN_INTERFACE_H
+#endif // META_EMBEDDED_CAN_INTERFACE_H
 ```
 
 ## 3.2 定义书写
@@ -387,7 +379,7 @@ public:
 
 ```cpp
 Shell::start(HIGHPRIO);
-Shell::addCommands(gimbalCotrollerCommands);
+Shell::addCommands(gimbalCotrollerCommands);  // Shell 由 ChibiOS 提供代码修改而来，因而沿用了 ChibiOS 的命名，将来应统一化
 
 yaw_target_angle = Shell::atof(argv[0]);
 ```
@@ -430,6 +422,14 @@ private:
     // Something
 }
 ```
+
+<br>
+
+# 更新
+* 2019.1.12 首次发布  --liuzikai
+* 2019.6.28 增加单行高亮注释命名，修改常量命名、typedef 使用说明等  --liuzikai
+* 2019.11.19 增加 highlight section  --liuzikai
+* 2022.01.17 小幅修改  --liuzikai
 
 <br>
 

@@ -1,4 +1,4 @@
-本文介绍如何使用 ChibiOS C++ Wrapper 创建新的线程。ChibiOS C++ 接口还较新，本文基于 Meta-Infantry 目前使用的 ChibiOS 版本，更新版本的 ChibiOS 可能不同。
+本文介绍如何使用 ChibiOS C++ Wrapper 创建新的线程。ChibiOS C++ 接口还较新，本文基于 Meta-Embedded 目前使用的 ChibiOS 版本，新版本的 ChibiOS 可能不同。
 
 - [什么是线程](#什么是线程)
 - [如何编写一个无限循环的的线程](#如何编写一个无限循环的的线程)
@@ -25,7 +25,7 @@ ChibiOS 提供了 C API 用于创建线程，在其官方教程：[ChibiOS free 
 
 本文则主要介绍如何使用 ChibiOS C++ API 创建线程，以实现更好的封装。官方教程依然推荐阅读，其中介绍了一些基础概念，以及空闲线程 idle thread、主线程 main thread 等。
 
-Meta-Infantry 大量使用 class static variables (详见[[程序架构演进史]]，本文也继续沿用这种风格，将线程定义为某个 class 中的一个 static variable。
+Meta-Embedded 大量使用 class static variables (详见[[程序架构演进史]]，本文也继续沿用这种风格，将线程定义为某个 class 中的一个 static variable。
 
 
 # 如何编写一个无限循环的的线程
@@ -173,3 +173,4 @@ void GimbalLG::set_action(GimbalLG::action_t value) {
 # 更新历史
 * 2021.07.09 初始版本。liuzikai
 * 2021.07.12 小幅更新。liuzikai
+* 2022.01.17 将 Meta-Infantry 修改为 Meta-Embedded。liuzikai

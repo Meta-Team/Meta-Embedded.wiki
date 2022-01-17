@@ -22,7 +22,7 @@
 
 ![](resources/2019-06-28-17-50-16.png)
 
-一般来讲，CLion 的 Refactor 都是稳的，但一些过于常用的名称，例如图中所示的 `start`，可能会翻车...例如改到其他模块的 start()，甚至是 ChibiOS 的 start()，在 Git Commit 的时候注意留意以下。
+一般来讲，CLion 的 Refactor 都是稳的，但一些过于常用的名称，例如图中所示的 `start`，可能会翻车...例如改到其他模块的 start()，甚至是 ChibiOS 的 start()，在 Git Commit 的时候注意留意一下。
 
 ## Reformat Code
 
@@ -49,8 +49,6 @@
 # 定位类
 
 ## 快速跳转
-
-这个就不用多说了吧
 
 * Cmd + 单击 (Mac)
 * Ctrl + 单击 (Win)

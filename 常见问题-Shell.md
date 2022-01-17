@@ -5,7 +5,7 @@
 
 # 蓝牙连接不上（系统设置中无法连接模块）
 * 如果曾经成功过，也没有更改过配置，先多尝试几次
-* 确认 HC05 主从机配置是否正确，参考 [Shell 终端使用说明](https://github.com/Meta-Team/Meta-Infantry/wiki/Shell-%E7%BB%88%E7%AB%AF%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E) 末尾。
+* 确认 HC05 主从机配置是否正确，参考 [Shell 终端使用说明](https://github.com/Meta-Team/Meta-Embedded/wiki/Shell-%E7%BB%88%E7%AB%AF%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E) 末尾。
 
 # 蓝牙连接上了（设备管理器可以看到串口）但终端无法连接或无响应
 * 确认TX RX交叉、使用 UART6 号口
@@ -15,5 +15,5 @@
 
 # USB 模块连接上了（设备管理器可以看到串口）但终端无法连接或无响应
 * 确认 TX RX 交叉、UART6 号口，
-* 确认 USB 模块上开关都是正确的，开关 1 设为 ON，开关 2 设为 OFF，下方拨片拨至最上（[Shell 终端使用说明](https://github.com/Meta-Team/Meta-Infantry/wiki/Shell-%E7%BB%88%E7%AB%AF%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)）
+* 确认 USB 模块上开关都是正确的，开关 1 设为 ON，开关 2 设为 OFF，下方拨片拨至最上（[Shell 终端使用说明](https://github.com/Meta-Team/Meta-Embedded/wiki/Shell-%E7%BB%88%E7%AB%AF%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)）
 * 如果烧录其他程序（例如闪灯 ut_blink）串口没问题，唯独这个程序有问题，可能是程序崩溃/线程卡死，debug 吧...

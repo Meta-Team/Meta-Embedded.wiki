@@ -3,7 +3,7 @@
 - [什么是事件 Event](#什么是事件-event)
 - [定义事件源 Event Source](#定义事件源-event-source)
 - [广播事件 Broadcast Event](#广播事件-broadcast-event)
-- [事件接收者 Event Listener](#事件接收者-event-listener)
+- [事件接收者 Event Listener](#事件接收者-event-listener)
 - [Listener 监听多个 Event](#listener-监听多个-event)
 - [Event Flags 叠加](#event-flags-叠加)
 - [更新历史](#更新历史)
@@ -18,7 +18,7 @@
 
 对于这一类触发条件，事件（Event）则较为适用。ChibiOS 实现了事件子系统，简单来说，一个线程可以将自己放入暂停状态，要求某个事件发生时，操作系统将自己唤醒。而事件发生的广播，可以在其他线程或者是 callback 中发出。这样，在事件发生之前，操作系统就不必运行此线程，而事件发生后也可以第一时间唤醒线程。
 
-ChibiOS 对于线程的介绍：[ChibiOS free embedded RTOS - RT Events](https://www.chibios.org/dokuwiki/doku.php?id=chibios:documentation:books:rt:kernel_events)，其中有两个概念值得进一步的澄清：
+ChibiOS 对于事件系统的介绍：[ChibiOS free embedded RTOS - RT Events](https://www.chibios.org/dokuwiki/doku.php?id=chibios:documentation:books:rt:kernel_events)，其中有两个概念值得进一步的澄清：
 
 * Event Flags：`eventflags_t` 类型（实际 `uint32_t`），事件携带的数据，可用于传递额外信息。
 * Event Mask：`eventmask_t` 类型（实际 `uint32_t`），在 event listener 中使用。当一个 listener 注册了多个事件时，用于判断哪些事件触发，和 event source 或者其他 listener 无关。
@@ -56,7 +56,7 @@ chSysUnlockFromISR();  /// --- EXIT I-Locked state ---
 
 如果不需要传递 flags，使用 chEvtBroadcast/chEvtBroadcastI，它们等同于 flags 为 0。
 
-# 事件接收者 Event Listener
+# 事件接收者 Event Listener
 
 在需要接收事件的线程中，定义一个 event_listener_t 和 eventmask_t。关于线程的编写方式，参考 [[ChibiOS 线程编写]]。
 
