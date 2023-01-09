@@ -96,9 +96,11 @@ MinGW Installation Manager 如图：
 ## 下载并安装 GCC-ARM-NONE-EABI
 [GNU Arm Embedded Toolchain | Downloads – Arm Developer](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads)
 
+（2023.01.09 更新：此页面已停止更新，最新版本发布在 [Arm GNU Toolchain Downloads – Arm Developer](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads)，不过新版本可能没有经过测试，请根据实际情况选择可用版本。）
+
 根据操作系统选择对应的版本：
 
-**注意，最新版本工具链可能不稳定！请小心！**
+**注意，最新版本工具链可能不稳定！请小心！以下图片显示的是测试时使用的版本**
 
 ![IMAGE](resources/90E0D15EED45416A4D1B84CCFB597AA4.jpg)
 
