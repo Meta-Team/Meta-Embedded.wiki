@@ -40,8 +40,7 @@ mode可以填写的内容一共有若干种，具体可以查阅源代码，最�
 
 # 三、串口驱动
 讲到串口驱动，我们不得不首先提及一下HAL库外设的状态机(以SPI为例)。
-
-
+![image](https://user-images.githubusercontent.com/91964380/218244361-9dd775de-7c64-433e-ba4f-534e3aab1db5.png)
 HAL库状态机
 要启动一个HAL库外设，我们先要对我们的外设进行初始化。比如串口驱动是Serial Driver，简写作sd。但是当我们在halconf.h中打开了串口驱动相关的宏，hal_init()中就已经调用了sdInit()函数。因此我们要做的无非就是调用sdStart()函数。我们来看一下sdStart的定义：
 
