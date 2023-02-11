@@ -1,6 +1,6 @@
 内容部分来源于playembedded网站，获取详细信息请登录：https://www.playembedded.org/blog/chibioshal-design-an-object-oriented-approach
 
-一、ChibiOS-HAL库
+# 一、ChibiOS-HAL库
 
 ChibiOS HAL库架构
 通过ChibiOS-HAL库架构可知，HAL库由用户顶层调用相关外设驱动（PAL，串口，CAN等），并由外设驱动调用底层驱动。
@@ -9,7 +9,7 @@ ChibiOS HAL库架构
 
  
 
-二、GPIO通用输入输出
+# 二、GPIO通用输入输出
 在ChibiOS-HAL中，GPIO外设由PAL（Port Abstraction Layer, 端口抽象层）驱动。使用C++ wrapper并配置完成工程之后，我们可以使用如下代码：
 ```C
 
@@ -38,7 +38,7 @@ mode可以填写的内容一共有若干种，具体可以查阅源代码，最�
 
  
 
-三、串口驱动
+# 三、串口驱动
 讲到串口驱动，我们不得不首先提及一下HAL库外设的状态机(以SPI为例)。
 
 
@@ -67,7 +67,7 @@ int main(){
     }
 }
 ```
-四、CAN
+# 四、CAN
 接下来将以Can驱动器为例，讲解配置结构体的配置方法。
 ```CPP
 int main(){
