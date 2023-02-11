@@ -100,6 +100,7 @@ typedef struct hal_can_config {
 该结构体有两个方法，第一个方法是MCR寄存器，第二个方法是BTR寄存器。CAN_MCR_ABOM等宏定义，有些是ST官方的宏定义，表示寄存器特定的位。而用位操作“｜”运算符，则可以将所有不同位置上的１连接在一起。
 
 这是STM32F4中文参考手册中提供的寄存器信息：
+![image (1)](https://user-images.githubusercontent.com/91964380/218244416-428dcd3f-c170-4324-bd1e-0e072c766304.png)
 
 
 STM32F4中文参考手册，CAN的MCR寄存器
@@ -118,6 +119,7 @@ STM32F4对ABOM位的描述
 如果我们使用Clion界面看这些代码，因为有自动提示功能，我们可以更方便地看到MCR和BTR寄存器的信息。
 
  
+![image (2)](https://user-images.githubusercontent.com/91964380/218244428-17b82369-a17d-4c02-a23b-49d0edd97ba4.png)
 
 
 具体该使用哪些宏，我们可以查询CAN的工作原理以及STM32参考手册。CAN驱动启动之后，我们就可以调用更多CAN的API了，不再赘述，相关内容查询Documentation和源代码。对于上述串口的配置也是类似，请大家自行捣鼓。
