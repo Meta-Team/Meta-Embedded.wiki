@@ -27,7 +27,7 @@
 * [[ChibiOS 事件系统]]
 * [[ChibiOS 关键区与锁]]
 * [[ChibiOS 性能与资源占用]]
-* [[Chibios-HAL]]
+* [[ChibiOS HAL代码编写指南]]
 
 ## Meta-Embedded Shell 终端
 * [[Shell 终端使用说明]]
