@@ -119,7 +119,7 @@ STM32F4对ABOM位的描述
 如果我们使用Clion界面看这些代码，因为有自动提示功能，我们可以更方便地看到MCR和BTR寄存器的信息。
 
  
-![image (2)](https://user-images.githubusercontent.com/91964380/218244428-17b82369-a17d-4c02-a23b-49d0edd97ba4.png)
+![image (3)](https://user-images.githubusercontent.com/91964380/218244462-0c3b7824-b356-4bef-a03d-f85da8b885b4.png)
 
 
 具体该使用哪些宏，我们可以查询CAN的工作原理以及STM32参考手册。CAN驱动启动之后，我们就可以调用更多CAN的API了，不再赘述，相关内容查询Documentation和源代码。对于上述串口的配置也是类似，请大家自行捣鼓。
