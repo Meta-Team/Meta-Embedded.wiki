@@ -125,4 +125,4 @@ STM32F4对ABOM位的描述
 具体该使用哪些宏，我们可以查询CAN的工作原理以及STM32参考手册。CAN驱动启动之后，我们就可以调用更多CAN的API了，不再赘述，相关内容查询Documentation和源代码。对于上述串口的配置也是类似，请大家自行捣鼓。
 
 # 更新历史
-Feb 11th,2023    Wu Feiyang
+Feb 11th, 2023 by Wu Feiyang, First Version
