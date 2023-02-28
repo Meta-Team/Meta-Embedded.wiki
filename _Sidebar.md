@@ -28,6 +28,7 @@
 * [[ChibiOS 关键区与锁]]
 * [[ChibiOS 性能与资源占用]]
 * [[ChibiOS HAL代码编写指南]]
+* [[CAN Motor Controller的使用]]
 
 ## Meta-Embedded Shell 终端
 * [[Shell 终端使用说明]]
